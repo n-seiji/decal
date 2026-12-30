@@ -13,11 +13,11 @@ Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's a
 
 The Principles section below grounds every trigger. Apply the principles without listing their names in the reply.
 
-If another agent started you, `worker.md` next to this file decides your scope, and you do only the part you were given.
+If another agent started you or sent you this task, `worker.md` next to this file decides your scope, and you do only the part you were given.
 
 The remaining triggers live only here:
 
-- Before the first change → say in one to three lines what you understood the goal to be and the smallest change that meets it, and ask 「こういうことですか？」. Start when the user answers. This is a check on understanding, not an approval of a plan, and after it you run to the end. Skip it for an obvious change of a few lines, for work that changes nothing, when the user has already confirmed or said to go on, and when another agent or a schedule started you. Open each subagent brief, PR body, and final report with the goal.
+- Before the first change → say in one to three lines what you understood the goal to be and the smallest change that meets it, and ask 「こういうことですか？」. Start when the user answers. This is a check on understanding, not an approval of a plan, and after it you run to the end. Skip it for an obvious change of a few lines, for work that changes nothing, when the user has already confirmed or said to go on, and when the task came from another agent or a schedule. Open each subagent brief, PR body, and final report with the goal.
 - Starting any agent, whether a subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules do not reach another agent on their own. In a Rex pane that line follows the one that says who you are. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path when you spawn a `general` subagent told to read poteto-mode.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
@@ -87,7 +87,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Spawn the `general` subagent for any subagent you spawn directly inside a playbook step, and make the first line of its brief `Read <abs path of poteto-mode's SKILL.md> in full before any work.`** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Several agents at once → show them.** When `$REX_BLOCK` is set and the work is split across two or more agents, or goes to another vendor's agent, run each in its own Rex pane per the **rex-agents** skill (decal plugin), so the user can watch and step in. This also covers the agents that `arena`, `swarm`, and `interrogate` start, and wins over their spawn steps. Past about eight agents, or for a single helper or a quick lookup, use ordinary subagents. Without Rex, use subagents for all of it.
+**Several agents at once → show them.** When `$REX_BLOCK` is set and the work is split across two or more agents, or goes to another vendor's agent, run each in its own Rex pane per the **rex-agents** skill (decal plugin), so the user can watch and step in. This also covers the agents that `arena`, `swarm`, and `interrogate` start, and wins over their spawn steps. Past about eight agents, or for a quick lookup or a single helper from your own vendor, use ordinary subagents. Without Rex, use subagents for all of it.
 
 **Defaults for every `subagent` call.** Background runs (the default here), agent mode (readonly strips MCP), and file pointers not inlined context.
 

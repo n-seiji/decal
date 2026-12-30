@@ -30,7 +30,7 @@ Check the state that changes the answer, and mention it only when it does:
 
 When the model rule is missing and it matters, ask whether the user wants to pick a model for each role and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:
 
-- Now: in Cursor, give them `/setup-pstack` to type. In other tools, write that file with them, one `role: model` line per role under a `## <tool name>` heading. Answer their question too.
+- Now: in Cursor, give them `/setup-pstack` to type. In other tools, write `~/.config/decal/models.md` with them, one `role: model` line per role under a `## <tool name>` heading. Answer their question too.
 - Later: answer their question, and add one line saying every role runs on the chat's model until that file names one.
 
 ## Get set up

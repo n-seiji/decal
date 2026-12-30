@@ -30,13 +30,13 @@ Check the state that changes the answer, and mention it only when it does:
 
 When the model rule is missing and it matters, ask whether the user wants to pick a model for each role and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:
 
-- Now: in Cursor, give them `/setup-pstack` to type. In other tools, write that file with them, one `role: model` line per role under a `## <tool name>` heading. Answer their question too.
+- Now: in Cursor, give them `/setup-pstack` to type. In other tools, write `~/.config/decal/models.md` with them, one `role: model` line per role under a `## <tool name>` heading. Answer their question too.
 - Later: answer their question, and add one line saying every role runs on the chat's model until that file names one.
 
 ## Get set up
 
 1. Install with `/add-plugin pstack` in chat, or from Customize in the sidebar.
-2. Choose models. In Cursor, run [`/setup-pstack`](../setup-pstack/SKILL.md). In other tools, write `~/.cursor/rules/pstack-models.mdc` by hand. The Cursor command asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
+2. Choose models. In Cursor, run [`/setup-pstack`](../setup-pstack/SKILL.md). In other tools, write `~/.config/decal/models.md` by hand. The Cursor command asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.
 
 `/poteto-mode` loads on its own for development work. The other skills wait to be invoked. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).

@@ -22,7 +22,7 @@ Work split across agents runs in panes seiji can watch, instead of hidden subage
 - A brief needs: who is asking, the goal, the files or PRs, what is already decided, what must not be done, the check to run, and the answer file. The other agent has not seen this conversation.
 - Say whether it may edit. A review or a second opinion is read-only. For implementation, give it its own worktree; two agents never edit the same one.
 - Leave a second between `rex send` and `rex send-key enter`, then capture the pane to confirm the message was submitted, not left in the input box.
-- Start the first line with who you are ("左の Claude です"), since the message arrives looking like seiji typed it. For an agent you started for work, the next line tells it to read `worker.md` of **poteto-mode**, by absolute path.
+- Start the first line with who you are ("左の Claude です"), since the message arrives looking like seiji typed it. When you hand over work, also to a pane that was already open, the next line tells it to read `worker.md` of **poteto-mode**, by absolute path.
 
 ## Wait
 

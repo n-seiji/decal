@@ -16,7 +16,7 @@ In Claude Code, run `/plugin marketplace add n-seiji/decal`, then `/plugin insta
 
 ## Pick your models
 
-In tools other than Cursor, write `~/.cursor/rules/pstack-models.mdc` yourself, one `role: model` line per role under a `## <tool name>` heading. In Cursor, run:
+In tools other than Cursor, write `~/.config/decal/models.md` yourself, one `role: model` line per role under a `## <tool name>` heading. In Cursor, run:
 
 ```text
 /setup-pstack
@@ -46,7 +46,7 @@ After setup, start a new chat. The model rule applies to new sessions.
 
 pstack spends extra tokens on subagents and review panels. That's the price of the rigor. To spend fewer:
 
-- Rerun `/setup-pstack` and pick a smaller reasoning budget or cheaper models. A strong model in the main chat with cheaper, faster models in the code roles is a good split.
+- Name cheaper models in `~/.config/decal/models.md`, or in Cursor rerun `/setup-pstack` with a smaller reasoning budget. A strong model in the main chat with cheaper, faster models in the code roles is a good split.
 - Set a role to `auto` or `inherit-parent` so it runs on the chat's own model.
 - Shorten a panel list. Each entry runs one subagent.
 - Save `/poteto-mode` for work that needs rigor. A small, obvious edit doesn't.
