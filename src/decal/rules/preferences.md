@@ -41,5 +41,5 @@
 - docs に書くのは、コードや設定から分からないことだけ (理由、外部の制約、リスク、手で行う手順)。構成、コマンド一覧、実装の説明は書かない。守らせたいことは文章ではなく hook、lint、CI に置く
 - 読みやすさのためだけの一時変数や小さな関数を増やさない
 - 依存を気軽に足さない
-- Python の道具は black、isort、ruff、bandit、pytest。secrets は `os.environ["KEY"]` で読み、無ければ落とす
+- Python の道具は black、isort、ruff、bandit、pytest (`pytest.mark.unit` / `pytest.mark.integration` で分ける)。secrets は `os.environ["KEY"]` で読み、無ければ落とす
 - Claude Code の claude.ai コネクタと claude.ai から同期される plugin は、tool 名がコンテキストを埋めるので `~/.claude/settings.json` の `deniedMcpServers` と `enabledPlugins` (`<名前>@synced: false`) で止めている。止まっている tool を使いたいと言われたら該当のエントリを外し、使い終わったら戻すか聞く

@@ -12,13 +12,13 @@ Find which of `claude`, `codex`, `cursor-agent`, and `opencode` exist, and check
 | Tool | Done when |
 |---|---|
 | Claude Code | `decal@n-seiji` is installed and enabled, and `pstack@n-seiji` is not installed |
-| Codex | the same, and the user has trusted decal's `SessionStart` hook |
+| Codex | the same, and the user has trusted decal's `SessionStart` and `SubagentStart` hooks |
 | Cursor | Claude Code is done. Cursor loads Claude Code's plugins and their hooks, so a copy of its own would load everything twice |
 | OpenCode | `opencode.json` has `~/.claude/plugins/marketplaces/n-seiji/skills` in `skills` and `~/.claude/plugins/marketplaces/n-seiji/src/decal/rules/*.md` in `instructions`, and `~/.config/opencode/commands/poteto-mode.md` links to `~/.claude/plugins/marketplaces/n-seiji/src/opencode/commands/poteto-mode.md`, because OpenCode does not offer skills as slash commands |
 
 - If a config file is a symlink into a dotfiles repository, say so, and change it there through that repository's own process.
-- Codex runs a plugin's hook only after the user trusts it, and only the user can: they open `codex`, enter `/hooks`, and approve decal's `SessionStart`. Do not edit the trust records in `config.toml`. Until then the shared rules are missing and only the skills load.
-- `~/.codex/AGENTS.md` that starts with `<!-- scripts/codex.sh` is a leftover copy of the shared rules. Offer to delete it once the hook is trusted. Any other content there belongs to the user.
+- Codex runs a plugin's hook only after the user trusts it, and only the user can: they open `codex`, enter `/hooks`, and approve decal's `SessionStart` and `SubagentStart`. Do not edit the trust records in `config.toml`. Until then the shared rules are missing and only the skills load.
+- `~/.codex/AGENTS.md` that starts with `<!-- scripts/codex.sh` is a leftover copy of the shared rules. Offer to delete it once the hooks are trusted. Any other content there belongs to the user.
 
 ## Models
 

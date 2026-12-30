@@ -101,10 +101,8 @@ function render() {
     t.set(`.${tool}-plugin/plugin.json`, entry(join(SRC, "manifests", `${tool}.json`)));
     t.set("hooks/hooks.json", entry(join(SRC, "hooks", `${tool}.json`)));
     t.set("hooks/session-start.json", rulesHook("SessionStart"));
-    if (tool === "claude") {
-      t.set("hooks/subagent-start.json", rulesHook("SubagentStart"));
-      t.set("hooks/plan-commit-guard.sh", entry(join(SRC, "hooks/plan-commit-guard.sh")));
-    }
+    t.set("hooks/subagent-start.json", rulesHook("SubagentStart"));
+    if (tool === "claude") t.set("hooks/plan-commit-guard.sh", entry(join(SRC, "hooks/plan-commit-guard.sh")));
     put(`plugins/${tool}/decal/`, t);
   }
   // OpenCode has no plugins, so it reads one flat skills/<name>/.

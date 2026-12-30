@@ -63,5 +63,5 @@ done <<<"$segments"
 all=$(printf '%s' "$hits" | grep -v '^$' | sort -u)
 [ -z "$all" ] && exit 0
 
-reason="計画ファイルは commit しない運用です (rules/common/git-workflow.md)。検出: $(printf '%s' "$all" | tr '\n' ' ')— unstage してから commit するか、ユーザーの明示的な依頼がある場合のみ確認の上で進めてください。"
+reason="計画ファイルは commit しない運用です。検出: $(printf '%s' "$all" | tr '\n' ' ')— unstage してから commit するか、ユーザーの明示的な依頼がある場合のみ確認の上で進めてください。"
 jq -cn --arg r "$reason" '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"deny",permissionDecisionReason:$r}}'
