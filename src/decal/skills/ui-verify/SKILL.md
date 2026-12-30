@@ -1,48 +1,33 @@
 ---
 name: ui-verify
-description: Use after changing UI, before reporting it done; when the user asks to check it in the real browser (「動作確認して」「スクショ撮って」「実機で見て」); or when a PR's 動作確認 (verification) section needs evidence.
+description: Use before building or changing UI, and again before reporting it done; when the user asks to check a screen (「動作確認して」「スクショ撮って」「実機で見て」); or when a PR needs screenshots as evidence.
 ---
 
-# UI Verify
+# UI verify
 
-A workflow that verifies a running web app in real Chrome via the `ui-verifier` subagent, and records measured results in a PR / report.
+1. **Before you build:** read [ui-rules.md](ui-rules.md). The project's own design system and existing screens win where they differ.
+2. **Look at it running.** Open the screen in a real browser and operate it. A UI change nobody rendered is unverified; if you could not look, say so.
+3. **Judge it yourself** against the rules, remove what does not earn its place, and look again.
+4. **Report** with screenshots and measured values.
 
-Prerequisites: the Claude in Chrome extension connected to a logged-in browser, and the `ui-verifier` agent from this plugin. If the extension is not connected, stop and tell the user (Playwright MCP is a possible fallback).
+## Choosing the browser
 
-## When to use it / when not to
+- The user's own Chrome, through the Claude in Chrome extension, when the screen needs their login or they asked to see it there. Read [chrome.md](chrome.md) first.
+- Otherwise any browser tool the session has: a built-in browser pane, Playwright, or headless Chrome. This is the normal case in a cloud session and in Codex.
+- With none of these, stop and say that the screen is unverified.
 
-- Use it for things you can only learn by actually rendering and interacting: layout breakage, focus movement, dialog open/close, routing transitions
-- A UI change reported without having been rendered is unverified. If you could not look at it, say so in the report rather than describing how it should look
-- Not a substitute for unit/component tests. Logic correctness is covered by existing tests; this skill is for confirming "facts visible on screen"
+Never type the user's credentials. If a login is needed and there is no session, ask the user to log in.
 
-## Environment setup
+## What to check
 
-1. Confirm which worktree the dev server should be serving (if CORS restricts the origin, only one worktree can hold the port)
-2. Stop the existing dev server and start it from the target worktree in the background. Send logs to the scratchpad
-3. After verification, switch the dev server back to the original worktree and note that explicitly in the report
-4. If a branch switch or DB row change was needed for verification, record both the switch and the fact that it was reverted in the report
+- The dev server is serving the branch under test. If you switched a server, a branch, or data to test, put it back and say so.
+- Each state the change can reach: normal, loading, empty, error, long text, many rows. Hover, focus, selected, and disabled where they exist.
+- A 14-inch laptop (about 1440×900) and a phone (about 390 wide).
+- The main flow by keyboard, and no new errors in the console.
+- Sibling screens that share the component.
 
-## What to request from the `ui-verifier` subagent
+Measure in the page (`getBoundingClientRect`, `getComputedStyle`, `document.activeElement`, the URL) rather than judging pixels by eye. Do not submit forms or do anything irreversible unless it was asked for.
 
-Spell out the following as a numbered list in the request.
+## Report
 
-1. URL and port
-2. Login state (must already be logged in)
-3. Target worktree / branch
-4. Check items (numbered), each with the expected result and the JS fact to measure (e.g. `getBoundingClientRect`)
-
-## Attaching screenshots to a PR
-
-1. Open the target PR page in connected Chrome
-2. Use `find` to locate the `input[type=file]` that belongs to the **new comment form** (don't confuse it with the one in the PR body edit form)
-3. Upload it with `file_upload` and wait until the "Uploading" text disappears
-4. Use `javascript_tool` to read the `<img ... src="https://github.com/user-attachments/assets/...">` line from that textarea
-5. Delete those lines from the textarea (don't submit the comment)
-6. Use the obtained image URL to post the comment/body via `gh pr comment --body-file` / `gh pr edit --body-file`
-7. The tabs group can get lost; if something fails partway, re-run `tabs_context_mcp {createIfEmpty: true}`
-
-## PR report format
-
-- A verification table (`Item / Result / Measured value`)
-- Screenshots
-- A breakdown of which checks were automated vs. done manually
+A list of what you checked, each with OK, FAIL, or not verified and the measured value, then the screenshots. Keep facts apart from opinions about the design. In a PR, attach the images as [chrome.md](chrome.md) describes. Without the extension, save them, give the full paths, and say that they still have to be attached. Do not commit them.

@@ -10,12 +10,12 @@
     {
       "name": "pstack",
       "source": "plugins/cursor/pstack",
-      "description": "Cursor's pstack workflows, vendored verbatim."
+      "description": "Cursor's pstack workflows, customized: poteto-mode, principles, review panels."
     },
     {
       "name": "decal",
       "source": "plugins/cursor/decal",
-      "description": "Skills and agents: the maintainer's development workflow, UI direction and verification, and Go version notes."
+      "description": "Skills and agents: UI rules and verification, diagrams, agents working together in Rex, and Go version notes."
     }
   ]
 }

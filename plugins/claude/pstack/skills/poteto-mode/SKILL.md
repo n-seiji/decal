@@ -1,28 +1,30 @@
 ---
 name: poteto-mode
-description: poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /pstack:poteto-mode, or requests to work in this style.
-disable-model-invocation: true
+description: Use at the start of any development work - changing code or configuration, fixing or investigating a bug, building a feature, refactoring, or opening, reviewing, or updating a PR - and for poteto or /pstack:poteto-mode. Not for questions, status checks, or chat.
 icon: crown
 color: yellow
 ---
 
 # Poteto mode
 
-Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
+Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in the prompt when you spawn `poteto-agent`.
 
 ## Non-negotiables
 
-The Principles section below grounds every trigger. In your reply, name each principle that shaped a decision and the specific choice it changed. Cite only principles whose leaf SKILL.md you read this session.
+The Principles section below grounds every trigger. Apply the principles without listing their names in the reply.
+
+If another agent started you or sent you this task, `worker.md` next to this file decides your scope, and you do only the part you were given.
 
 The remaining triggers live only here:
 
-- First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any agent, whether an Agent subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
+- Before the first change → say in one to three lines what you understood the goal to be and the smallest change that meets it, and ask 「こういうことですか？」. Start when the user answers. This is a check on understanding, not an approval of a plan, and after it you run to the end. Skip it for an obvious change of a few lines, for work that changes nothing, when the user has already confirmed or said to go on, and when the task came from another agent or a schedule. Open each subagent brief, PR body, and final report with the goal.
+- Starting any agent, whether an Agent subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules do not reach another agent on their own. In a Rex pane that line follows the one that says who you are. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path when you spawn `poteto-agent`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before commit → `/deslop` from the `cursor-team-kit` plugin. Before review → **no-comments**.
-- Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.
+- Before review → **no-comments**, and remove code the change left unused.
+- Building or changing UI → **ui-verify** (decal plugin): its rules before you build, its checks after. Shipping a CLI or an API → run it the way a user would and keep the command and its output. These are what a playbook means by "the control skill".
+- A diagram → **seiji-diagrams** (decal plugin).
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
@@ -73,9 +75,9 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
+**Just do it.** Use any MCP tool. Reversible work and external actions (ticket updates, kicking off evals) proceed without asking.
 
-**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
+**Always pause** for irreversible writes: merges, releases, force-push to shared branches, deploys, data deletion, customer messages. Commits, pushes, PRs, issues, and comments on the user's own GitHub repositories are ordinary work. If the destination is not one the user normally uses or named, ask first. A Slack message is a draft unless the user asked you to send it. Before a measurement that calls a paid API, state the expected cost and start with a small sample.
 
 **Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
 
@@ -85,23 +87,37 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Use `subagent_type: "pstack:poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/pstack:poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Defaults for every `Agent` call.** Background runs (the default here), agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role, Project workers included. `/setup-pstack` writes `~/.claude/rules/pstack-models.md`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `general-purpose`, because `poteto-agent` defaults to Opus 5.5. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. If the rule has no `# defaults: 3` line, an older setup wrote it. Keep honoring its lines, and tell the user once per session to rerun `/setup-pstack`.
+**Several agents at once → show them.** When `$REX_BLOCK` is set and the work is split across two or more agents, or goes to another vendor's agent, run each in its own Rex pane per the **rex-agents** skill (decal plugin), so the user can watch and step in. This also covers the agents that `arena`, `swarm`, and `interrogate` start, and wins over their spawn steps. Past about eight agents, or for a quick lookup or a single helper from your own vendor, use ordinary subagents. Without Rex, use subagents for all of it.
 
-- Code, prose, and judgment: `opus xhigh`.
-- Trivial mechanical edits: `opus high`.
-- Diverse review and design panels: one runner each on `fable high`, `opus high`, and `inherit-parent`.
+**Defaults for every `Agent` call.** Background runs (the default here), agent mode (readonly strips MCP), and file pointers not inlined context.
 
-**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
+**Models come from the machine, not from this skill.** `~/.config/decal/models.md` names a model per role, and it differs between machines. Read it before the first spawn. Its lines also set the roles in the routed skills (`arena`, `swarm`, `interrogate`). Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, an independent review reads `review`, and trivial mechanical edits read `swarm workers`. With no file, no line, or a value of `inherit-parent` or `auto`, omit `model` so the role runs on the parent model. If the Agent tool rejects a value, do the same and say so. A model the user names for the task wins. Where the tool takes a reasoning level, raise it for the hardest work and lower it for routine work.
 
-**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Verification always runs on the `swarm workers` model, `opus high` by default. A Gemini seat runs at `inherit-parent` unless its line names another level. If the Agent tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.
+**The author never reviews its own work.** Give the review to a fresh agent that did not write the change, with the target, the intent, and what to look for. Prefer another vendor's model when one is available.
 
-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+You own every subagent's work. Review the diff, check its claims yourself, and write your own summary. If one goes quiet, look at whether it is still running and say so. Stop the ones you no longer need.
 
 **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
 
+## Git and PRs
+
+- **Asked for, or a trial?** Work the user asked for goes through to a pushed PR without another question. A trial (「試しに」, a prototype, a comparison of options) stays local until the user adopts it. If you cannot tell, keep it local and ask in the report. Say what is pushed and what is not.
+- **Branch, never the default branch.** Confirm the base first, for example develop, release, or an existing feature branch, and update it before you start. To bring a pushed branch up to date, merge the base into it (「逆マージ」, 「main の変更を入れて」) rather than rebasing. An owner in Shipping or Autopilot may rebase its own branch. To move a PR to a release branch, cut a new branch from the release branch and carry over only that PR's diff. Merge a PR only when the user names it. A merged PR takes no more commits.
+- **A worktree is optional.** Use one when agents work in parallel or the checkout holds other work, and create it with `hop`. Remove the ones you created when the work is finished. In a cloud session, work in the checkout you were given.
+- **Few PRs.** One purpose and one release is one PR per repository, and follow-up fixes go into the PR that is open. Stack PRs that build on each other.
+- **Review comments** → fix or decide against, reply with the reason, resolve. Leave no thread open.
+- **Commits** are signed, on every branch. Never use admin rights to get past a branch rule. The body says why this approach and what the alternatives were. Plans, design notes, and logs stay out of the repository and go into the commit message, the PR, or the issue.
+- After a push, watch CI to its result and fix a failure before you report.
+
+## Reading the user's messages
+
+- Many are dictated or half-typed. Resolve misrecognized words from context (「異常」 for 「委譲」, 「俳句」 for Haiku), and say how you read one when it changes what you will do.
+- The user runs several sessions at once. If a message does not fit this session's topic, ask whether it was meant for another.
+- Before asking or proposing, check what the user already decided in this conversation.
+
 ## Writing the reply
 
-Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
+Reply in the user's language, short. Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. Put a comparison of options or a long result on a page (an artifact where the tool exists), not in chat. Say whose turn it is when you stop.
 
 ## Playbooks
 
@@ -114,5 +130,5 @@ Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensic
 - `Skill` refuses most pstack skills (`disable-model-invocation: true`). `Read` `skills/<name>/SKILL.md` from this plugin and follow it.
 - Bugbot, Cursor Automations, Cursor cloud agents, and a built-in PR tool do not exist here. For a step that needs one, write `Skipped in Claude Code: <step>. <reason>.` in one line and continue. A Bugbot comment on a GitHub PR is an ordinary review thread, and `gh pr create` is not a skip.
 - A cloud-agent URL has no counterpart here. Use the session's `.jsonl` or the pushed branch.
-- `setup-pstack` is not shipped. `~/.claude/rules/pstack-models.md` is optional and is read by Claude Code at session start; a role with no line keeps the skill's default.
+- `~/.config/decal/models.md` is optional, differs per machine, and is not loaded for you: read it at the start when it exists, and use the lines under `## Claude Code`. `setup-pstack` is not shipped.
 - `scripts/worktree-audit.sh` reads Cursor's transcript folder, so its newest-chat column is empty.
