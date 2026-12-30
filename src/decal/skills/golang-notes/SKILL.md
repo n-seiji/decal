@@ -1,11 +1,21 @@
 ---
 name: golang-notes
-description: Use when writing or reviewing Go code or tests where the module's Go version decides the idiom (loop variables, t.Context, b.Loop, synctest), or for pitfalls in parallel tests, in-memory SQLite, graceful shutdown and goroutine leaks.
+description: Use when writing or reviewing Go code or tests. Holds the maintainer's conventions, the idioms that depend on the Go version, and common pitfalls.
 ---
 
 # Go notes
 
-Only what depends on the Go version or is easy to get subtly wrong. Check the module's `go` directive before applying.
+## 規約
+
+[Go Code Review Comments](https://go.dev/wiki/CodeReviewComments) に従う。整形は gofmt / goimports に任せ、スタイルは議論しない。
+
+- interface は使う側の package に小さく定義する。mock のためだけに切らず、実装の公開 API でテストできるように設計する
+- 鍵・トークン・nonce は `crypto/rand` で作る (`rand.Text()`。バイト列が要るときや Go 1.24 未満では `rand.Read` + `encoding/hex` / `base64`)。`math/rand` は推測できるので、短命のキーでも使わない
+- 静的解析は gosec (`gosec ./...`)
+- テストは標準の `go test` で table-driven に書き、`-race` を付けて走らせる。失敗メッセージは got → want の順で入力も入れる (失敗を調べるのは書いた本人とは限らない)
+- 新しい package には runnable な Example (`func ExampleX()`) を入れる。godoc に出て、コンパイルでも検証される
+
+The rest depends on the Go version or is easy to get subtly wrong. Check the module's `go` directive before applying.
 
 ## Before Go 1.22
 
