@@ -30,7 +30,7 @@ Copy [template.html](template.html) and keep its order. Delete a section that ha
 5. **Impact.** Who or what is affected, how they would notice, and how to go back.
 6. **Not confirmed.** What could still change the answer.
 
-Name a thing by what it does, then its identifier in small text. A figure replaces its paragraph instead of repeating it.
+Name a thing by what it does, then its identifier in small text. A figure replaces its paragraph instead of repeating it. Keep a section to five items, one or two lines each, and move the rest into the `<details>`.
 
 ## Deliver
 
