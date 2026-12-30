@@ -38,7 +38,7 @@ function loadVocab(tool) {
   const names = [...allSkills].sort((a, b) => b.length - a.length).join("|");
   return {
     notes: readFileSync(join(SRC, "vocab", `${tool}.notes.md`), "utf8"),
-    rules: v.rules.map((r) => ({ re: new RegExp(r.pattern.replaceAll("{{skills}}", names), r.flags), replace: r.replace })),
+    rules: v.rules.map((r) => ({ re: new RegExp(r.pattern.replaceAll("{{skills}}", names), r.flags), replace: r.replace.replaceAll("{{commit}}", PICK.commit) })),
   };
 }
 const applyVocab = (vocab, s) => vocab.rules.reduce((acc, r) => acc.replace(r.re, r.replace), s);

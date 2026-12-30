@@ -40,6 +40,7 @@ Which model does which job differs between machines, so it lives outside this re
 feature, refactoring: sonnet
 bug-fix: sonnet
 review: opus
+swarm workers: inherit-parent
 
 ## Codex
 review: inherit-parent
@@ -49,7 +50,7 @@ The roles are `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `jud
 
 ## Migrating
 
-From 8.x: the `pstack` plugin is gone and its skills are now `decal:*`. Uninstall `pstack@n-seiji` from Claude Code and Codex, then update `decal`.
+From 8.x: the `pstack` plugin is gone and its skills are now `decal:*`. Update `decal`, then run `claude plugin uninstall pstack@n-seiji` and `codex plugin remove pstack@n-seiji`; Codex keeps loading the old copy until you do. In Cursor, uninstall both plugins if you added this repository as a marketplace, and move the model choices from `~/.cursor/rules/pstack-models.mdc` to `## Cursor` in `~/.config/decal/models.md`.
 
 ## License
 
