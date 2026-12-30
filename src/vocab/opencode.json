@@ -29,7 +29,7 @@
       "id": "poteto-help-install",
       "pattern": "^pstack is built for Cursor, and it also installs in Claude Code.*$",
       "flags": "gm",
-      "replace": "pstack is built for Cursor. This copy installs with `npx skills add n-seiji/everything-coding-agent -a opencode`; a slash name in the text means the skill of that name, loaded with the `skill` tool. A step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note."
+      "replace": "pstack is built for Cursor. This copy installs with `npx skills add n-seiji/decal -a opencode`; a slash name in the text means the skill of that name, loaded with the `skill` tool. A step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note."
     },
     {
       "id": "transcripts-recall",

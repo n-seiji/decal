@@ -29,7 +29,7 @@
       "id": "poteto-help-install",
       "pattern": "^pstack is built for Cursor, and it also installs in Claude Code.*$",
       "flags": "gm",
-      "replace": "pstack is built for Cursor. This copy installs with `codex plugin marketplace add n-seiji/everything-coding-agent`, then `codex plugin add pstack@n-seiji`; commands are written `$pstack:<name>`. A step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note."
+      "replace": "pstack is built for Cursor. This copy installs with `codex plugin marketplace add n-seiji/decal`, then `codex plugin add pstack@n-seiji`; commands are written `$pstack:<name>`. A step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note."
     },
     {
       "id": "transcripts-recall",

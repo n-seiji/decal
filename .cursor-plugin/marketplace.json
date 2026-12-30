@@ -13,8 +13,8 @@
       "description": "Cursor's pstack workflows, vendored verbatim."
     },
     {
-      "name": "eca",
-      "source": "plugins/cursor/eca",
+      "name": "decal",
+      "source": "plugins/cursor/decal",
       "description": "Skills and agents: the maintainer's development workflow, UI direction and verification, and Go version notes."
     }
   ]

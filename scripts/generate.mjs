@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
 const PSTACK = join(SRC, "pstack");
-const ECA = join(SRC, "eca");
+const DECAL = join(SRC, "decal");
 const MANAGED = ["plugins", "skills"]; // output roots owned by this script
 const UPSTREAM = "https://github.com/cursor/plugins";
 const UPSTREAM_SHA = "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb";
@@ -28,8 +28,8 @@ const text = (s) => ({ bytes: Buffer.from(s), exec: false });
 const skillNames = (dir) => readdirSync(join(dir, "skills")).filter((n) => existsSync(join(dir, "skills", n, "SKILL.md"))).sort();
 
 const pstackSkills = skillNames(PSTACK);
-const ecaSkills = skillNames(ECA);
-for (const n of ecaSkills) if (pstackSkills.includes(n)) throw new Error(`skill name collision: ${n}`);
+const decalSkills = skillNames(DECAL);
+for (const n of decalSkills) if (pstackSkills.includes(n)) throw new Error(`skill name collision: ${n}`);
 
 // A tool's vocab: regex rules, the pstack skills it does not ship (with the reason), and a short note appended to poteto-mode.
 function loadVocab(tool) {
@@ -60,7 +60,7 @@ function rewriteLinks(s, upstreamRel, emitted) {
   });
 }
 
-// Files of one source plugin dir (pstack/ or eca/) selected by `parts`, keyed by path relative to that dir.
+// Files of one source plugin dir (pstack/ or decal/) selected by `parts`, keyed by path relative to that dir.
 function collect(base, parts, exclude = new Set()) {
   const out = new Map();
   for (const part of parts) {
@@ -101,7 +101,7 @@ function manifest(tool, name) {
   if (tool === "cursor" && name === "pstack") return entry(VENDORED);
   const own = join(SRC, "manifests", tool, `${name}.json`);
   const extra = existsSync(own) ? readJson(own) : {};
-  if (name === "eca") return json(extra);
+  if (name === "decal") return json(extra);
   const v = readJson(VENDORED);
   const m = { ...Object.fromEntries(IDENTITY.map((k) => [k, v[k]])), ...extra };
   if (m.interface) m.interface = { ...m.interface, developerName: v.author.name };
@@ -111,13 +111,13 @@ function manifest(tool, name) {
 function render() {
   const out = new Map();
   const put = (prefix, files) => { for (const [rel, e] of files) out.set(prefix ? `${prefix}/${rel}` : rel, e); };
-  const lic = { pstack: entry(join(PSTACK, "LICENSE")), eca: entry(join(ROOT, "LICENSE")) };
+  const lic = { pstack: entry(join(PSTACK, "LICENSE")), decal: entry(join(ROOT, "LICENSE")) };
 
   const plugins = {
     pstack: { extra: { claude: ["README.md", "docs/guide"], cursor: ["README.md", "docs", "assets", "automations"] } },
-    eca: { extra: { claude: [], cursor: [] } },
+    decal: { extra: { claude: [], cursor: [] } },
   };
-  const srcOf = (name) => (name === "pstack" ? PSTACK : ECA);
+  const srcOf = (name) => (name === "pstack" ? PSTACK : DECAL);
 
   for (const [name, def] of Object.entries(plugins)) {
     const base = srcOf(name);
@@ -156,7 +156,7 @@ function render() {
   {
     const vocab = loadVocab("opencode");
     const pFiles = collect(PSTACK, ["skills"], vocab.exclude);
-    const eFiles = collect(ECA, ["skills"]);
+    const eFiles = collect(DECAL, ["skills"]);
     const emitted = new Set([...pFiles.keys(), ...eFiles.keys()]);
     put("", transform(pFiles, vocab, { rewrite: true, emitted }));
     put("", transform(eFiles, vocab, { rewrite: false, emitted }));
