@@ -1,7 +1,7 @@
 {
   "name": "decal",
-  "version": "8.0.0",
-  "description": "Skills and agents: UI rules and verification, diagrams, agents working together in Rex, and Go version notes.",
+  "version": "9.0.0",
+  "description": "A development workflow (poteto-mode, customized from Cursor's pstack) with UI rules and verification, diagrams, agents working together in Rex, and Go version notes.",
   "author": {
     "name": "n-seiji"
   },
@@ -16,7 +16,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "decal",
-    "shortDescription": "The maintainer's workflow, UI direction and verification, and Go notes.",
+    "shortDescription": "The maintainer's development workflow, UI rules and verification, diagrams, and Go notes.",
     "developerName": "n-seiji",
     "category": "Coding"
   }

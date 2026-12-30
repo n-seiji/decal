@@ -1,10 +1,15 @@
 # decal
 
-A customized copy of Cursor's [pstack](https://github.com/cursor/plugins/tree/main/pstack) (`pstack`), which holds the maintainer's development workflow in `poteto-mode`, plus skills and agents of its own (`decal`), distributed to Claude Code, Codex, Cursor, and OpenCode from one source tree.
+The maintainer's development workflow, distributed as one plugin to Claude Code, Codex, Cursor, and OpenCode. It is based on Cursor's [pstack](https://github.com/cursor/plugins/tree/main/pstack): `poteto-mode` is customized, the pstack skills it uses ship as they are, and the rest (`ui-verify`, `seiji-diagrams`, `rex-agents`, `tune-poteto-mode`, and others) is written here.
 
-`plugins/` and `skills/` are generated from `src/` by `scripts/generate.mjs`; edit `src/`, run `node scripts/generate.mjs`, and commit the result. CI fails when they are stale (`--check`). `src/pstack/` is edited here; the `vendor/pstack` branch holds the untouched upstream copy. To take an upstream update, commit it on that branch and merge the branch.
+- `vendor/pstack/`: the untouched upstream copy. It is not distributed, and never edited.
+- `src/pstack.json`: which upstream skills ship.
+- `src/decal/`: this repository's own skills. A file here replaces the upstream file at the same path, which is how `poteto-mode` is customized.
+- `plugins/` and `skills/`: generated. Run `node scripts/generate.mjs` and commit the result. CI fails when they are stale.
 
-`poteto-mode` works best with both plugins installed: it uses `ui-verify`, `seiji-diagrams`, and `rex-agents` from `decal`.
+To take an upstream update, run `node scripts/update-pstack.mjs`. It replaces `vendor/pstack/` and lists the changed files that `src/decal/` replaces, which are the ones to carry over by hand.
+
+Installed copies only update when the version in `src/manifests/*.json` changes.
 
 ## Install
 
@@ -13,28 +18,22 @@ Claude Code:
 ```
 /plugin marketplace add n-seiji/decal
 /plugin install decal@n-seiji
-/plugin install pstack@n-seiji
 ```
 
 Codex:
 
 ```
 codex plugin marketplace add n-seiji/decal
+codex plugin add decal@n-seiji
 ```
 
-Cursor: add this repository as a team marketplace (it reads `.cursor-plugin/marketplace.json`), then install `decal` and `pstack`.
+Cursor loads the plugins that Claude Code has installed, so it needs no step of its own.
 
-OpenCode (and any other agent supported by the skills CLI), from the generated `skills/`:
-
-```
-npx skills add n-seiji/decal -a opencode
-```
-
-Installed copies only update when the version changes: `src/manifests/*/decal.json` for `decal`, `src/pstack/.cursor-plugin/plugin.json` for `pstack`.
+OpenCode reads the generated `skills/`. Add a clone's path to `skills` in `opencode.json`, or run `npx skills add n-seiji/decal -a opencode`.
 
 ## Models
 
-Which model does which job differs between machines, so it lives outside this repository. Without the file, every role runs on the model of the chat. Claude Code, Codex, and OpenCode read `~/.config/decal/models.md`; Cursor uses `/setup-pstack`.
+Which model does which job differs between machines, so it lives outside this repository. Without the file, every role runs on the model of the chat. Every tool reads its own heading in `~/.config/decal/models.md`.
 
 ```
 ## Claude Code
@@ -50,8 +49,8 @@ The roles are `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `jud
 
 ## Migrating
 
-The Claude Code plugin `everything-coding-agent` is now `decal`: reinstall `decal@n-seiji`, and its skills are `decal:*`. `seiji-workflow-prefs` is now part of `poteto-mode`, and the `ui-verifier` agent is part of the `ui-verify` skill. If you installed `pstack@cursor-plugins` in Claude Code or Codex, uninstall it before installing `pstack@n-seiji`, or each skill appears twice.
+From 8.x: the `pstack` plugin is gone and its skills are now `decal:*`. Uninstall `pstack@n-seiji` from Claude Code and Codex, then update `decal`.
 
 ## License
 
-MIT. `decal` is derived from affaan-m/everything-claude-code (MIT). `pstack` is by Lauren Tan, MIT (`src/pstack/LICENSE`).
+MIT. `decal` is derived from affaan-m/everything-claude-code (MIT). pstack is by Lauren Tan, MIT (`vendor/pstack/LICENSE`). `ui-verify/slop.md` is adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0.

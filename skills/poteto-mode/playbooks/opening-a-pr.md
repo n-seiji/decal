@@ -7,7 +7,7 @@ Invoked at the end of every other playbook.
 3. **Title:** `type(scope): subject`, naming a real symbol when one carries the change.
 4. **Body.** Write it in the user's language for a reader who does not know the history. Describe the whole branch as if the current design had been the plan from the start. Use the repository's template when there is one, and add what it lacks:
    - A summary of a few lines: what it does and why it is needed.
-   - A diagram, always. A small change gets a small one. Draw it per the **seiji-diagrams** skill (decal plugin).
+   - A diagram, always. A small change gets a small one. Draw it per the **seiji-diagrams** skill.
    - What it affects, and anything in the diff beyond the stated purpose.
    - Rejected alternatives a reviewer would otherwise ask about.
    - Verification: how to operate it and what counts as OK, per case, with done and not done kept apart.

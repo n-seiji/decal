@@ -5,9 +5,9 @@ description: Use before building or changing UI, and again before reporting it d
 
 # UI verify
 
-1. **Before you build:** read [ui-rules.md](ui-rules.md). The project's own design system and existing screens win where they differ.
+1. **Before you build:** read [ui-rules.md](ui-rules.md), and [slop.md](slop.md) for the values and the signs of a generated look. The project's own design system and existing screens win where they differ, then `ui-rules.md`. To redesign a whole screen that already looks generated, use the **unslop** skill by heydamir where it is installed.
 2. **Look at it running.** Open the screen in a real browser and operate it. A UI change nobody rendered is unverified; if you could not look, say so.
-3. **Judge it yourself** against the rules, remove what does not earn its place, and look again.
+3. **Judge it yourself** against both files, remove what does not earn its place, and look again.
 4. **Report** with screenshots and measured values.
 
 ## Choosing the browser

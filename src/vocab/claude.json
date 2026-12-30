@@ -1,23 +1,18 @@
 {
   "tool": "claude",
-  "description": "Cursor term -> Claude Code term. Source: src/pstack/docs/harness/claude-code.md. Rules run in order; {{skills}} expands to the pstack skill names.",
-  "excludeSkills": {
-    "setup-pstack": "writes Cursor's ~/.cursor/rules/pstack-models.mdc with Cursor model slugs; the rule file has no counterpart here",
-    "make-bot-ui": "builds a UI that wakes a Cursor Automations routine over a webhook (update_state, routine)",
-    "automate-me": "writes personal -mode skills under .cursor/skills and mines Cursor transcripts"
-  },
+  "description": "Cursor term -> Claude Code term. Source: vendor/pstack/docs/harness/claude-code.md. Rules run in order; {{skills}} expands to the shipped skill names.",
   "rules": [
     {
-      "id": "poteto-help-install",
-      "pattern": "^pstack is built for Cursor, and it also installs in Claude Code.*$",
+      "id": "dropped-typescript-skill",
+      "pattern": "^For TypeScript syntax, see the \\*\\*typescript-best-practices\\*\\* skill\\.\\n",
       "flags": "gm",
-      "replace": "pstack is built for Cursor. This copy installs with `/plugin marketplace add n-seiji/decal`, then `/plugin install pstack@n-seiji`; each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`. A step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note."
+      "replace": ""
     },
     {
-      "id": "transcripts-recall",
-      "pattern": "Transcripts live at `~/\\.cursor/projects/<slug>/agent-transcripts/<uuid>/<uuid>\\.jsonl`, where .*?Every line is one chat message\\.",
-      "flags": "gs",
-      "replace": "Transcripts live at `~/.claude/projects/<slug>/<session>.jsonl`, where `<slug>` is the workspace path with each `/` and `.` turned into `-` (so `/Users/you/proj` becomes `-Users-you-proj`). Subagent transcripts are in `<session>/subagents/`. Every line is one JSON record."
+      "id": "agent-frontmatter-model",
+      "pattern": "^model: claude-.*\\n",
+      "flags": "gm",
+      "replace": ""
     },
     {
       "id": "transcripts-dir",
@@ -60,12 +55,6 @@
       "pattern": "\\ba (`?)(?=Task\\b)",
       "flags": "g",
       "replace": "an $1"
-    },
-    {
-      "id": "drop-fast",
-      "pattern": " Opus 5\\.5 always runs its `-fast` slug\\.",
-      "flags": "g",
-      "replace": ""
     },
     {
       "id": "explore",
@@ -113,7 +102,7 @@
       "id": "subagent-type-named",
       "pattern": "subagent_type: \"(poteto-agent|comment-sicko)\"",
       "flags": "g",
-      "replace": "subagent_type: \"pstack:$1\""
+      "replace": "subagent_type: \"decal:$1\""
     },
     {
       "id": "env-cloud",
@@ -170,40 +159,16 @@
       "replace": "~/.config/decal/models.md"
     },
     {
-      "id": "always-apply",
-      "pattern": "with `alwaysApply: true`, ",
-      "flags": "g",
-      "replace": "with no frontmatter, "
-    },
-    {
-      "id": "skills-dir",
-      "pattern": "(~/)?\\.cursor/skills/",
-      "flags": "g",
-      "replace": "$1.claude/skills/"
-    },
-    {
-      "id": "rules-dir",
-      "pattern": "\\.cursor/rules/\\*\\*",
-      "flags": "g",
-      "replace": ".claude/rules/**"
-    },
-    {
       "id": "agent-frontmatter-bg",
       "pattern": "^is_background: true$",
       "flags": "gm",
       "replace": "background: true"
     },
     {
-      "id": "agent-frontmatter-model",
-      "pattern": "^model: (opus|fable|sonnet|haiku)(?: \\w+)?$",
-      "flags": "gm",
-      "replace": "model: $1"
-    },
-    {
       "id": "slash",
       "pattern": "(?<![\\w./~:\\\\-])/({{skills}})(?![\\w-]|/\\w)",
       "flags": "g",
-      "replace": "/pstack:$1"
+      "replace": "/decal:$1"
     }
   ]
 }

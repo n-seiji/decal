@@ -23,12 +23,12 @@ The remaining triggers live only here:
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before review → **no-comments**, and remove code the change left unused.
-- Building or changing UI → **ui-verify** (decal plugin): its rules before you build, its checks after. Shipping a CLI or an API → run it the way a user would and keep the command and its output. These are what a playbook means by "the control skill".
-- A diagram → **seiji-diagrams** (decal plugin).
+- Building or changing UI → **ui-verify**: its rules before you build, its checks after. Shipping a CLI or an API → run it the way a user would and keep the command and its output. These are what a playbook means by "the control skill".
+- A diagram → **seiji-diagrams**.
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
-- Long or unattended work → **show-me-your-work**.
+- Long or unattended work → **show-me-your-work**. Its trail goes in a PR comment or a `<details>` block and is never committed, even where a routed skill says to commit it.
 
 ## Principles
 
@@ -87,11 +87,11 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Spawn the `general` subagent for any subagent you spawn directly inside a playbook step, and make the first line of its brief `Read <abs path of poteto-mode's SKILL.md> in full before any work.`** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Several agents at once → show them.** When `$REX_BLOCK` is set and the work is split across two or more agents, or goes to another vendor's agent, run each in its own Rex pane per the **rex-agents** skill (decal plugin), so the user can watch and step in. This also covers the agents that `arena`, `swarm`, and `interrogate` start, and wins over their spawn steps. Past about eight agents, or for a quick lookup or a single helper from your own vendor, use ordinary subagents. Without Rex, use subagents for all of it.
+**Several agents at once → show them.** When `$REX_BLOCK` is set and the work is split across two or more agents, or goes to another vendor's agent, run each in its own Rex pane per the **rex-agents** skill, so the user can watch and step in. This also covers the agents that `arena`, `swarm`, and `interrogate` start, and wins over their spawn steps. Past about eight agents, or for a quick lookup or a single helper from your own vendor, use ordinary subagents. Without Rex, use subagents for all of it.
 
 **Defaults for every `subagent` call.** Background runs (the default here), agent mode (readonly strips MCP), and file pointers not inlined context.
 
-**Models come from the machine, not from this skill.** `~/.config/decal/models.md` names a model per role, and it differs between machines. Read it before the first spawn. Its lines also set the roles in the routed skills (`arena`, `swarm`, `interrogate`). Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, an independent review reads `review`, and trivial mechanical edits read `swarm workers`. With no file, no line, or a value of `inherit-parent` or `auto`, omit `model` so the role runs on the parent model. If the `subagent` tool rejects a value, do the same and say so. A model the user names for the task wins. Where the tool takes a reasoning level, raise it for the hardest work and lower it for routine work.
+**Models come from the machine, not from this skill.** `~/.config/decal/models.md` names a model per role, and it differs between machines. Read it before the first spawn. Its lines also set the roles in the routed skills (`arena`, `swarm`, `interrogate`). Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, an independent review reads `review`, and trivial mechanical edits read `swarm workers`. With no file, no line, or a value of `inherit-parent` or `auto`, omit `model` so the role runs on the parent model, even where a routed skill names a default. If the `subagent` tool rejects a value, do the same and say so. A model the user names for the task wins. Where the tool takes a reasoning level, raise it for the hardest work and lower it for routine work.
 
 **The author never reviews its own work.** Give the review to a fresh agent that did not write the change, with the target, the intent, and what to look for. Prefer another vendor's model when one is available.
 
@@ -127,9 +127,9 @@ Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensic
 
 ## OpenCode (generated note)
 
-- `skill` loads a skill by its ID. Most pstack skills set `disable-model-invocation: true`, so the model-invocable list hides them; if `skill` refuses, `Read` `skills/<name>/SKILL.md` and follow it. A slash name in this text means the skill of that name.
+- `skill` loads a skill by its ID. Most of these skills set `disable-model-invocation: true`, so the model-invocable list hides them; if `skill` refuses, `Read` `skills/<name>/SKILL.md` and follow it. A slash name in this text means the skill of that name.
 - Bugbot, Cursor Automations, Cursor cloud agents, and a built-in PR tool do not exist here. For a step that needs one, write `Skipped in OpenCode: <step>. <reason>.` in one line and continue. A Bugbot comment on a GitHub PR is an ordinary review thread, and `gh pr create` is not a skip.
 - `question` is absent in non-interactive runs. Then ask in plain text or proceed on a stated assumption.
 - `poteto-agent` and `comment-sicko` are not distributed as OpenCode agents. Spawn `general` and put the read instruction in its brief.
-- `~/.config/decal/models.md` is optional, differs per machine, and is not loaded for you: read it at the start when it exists, and use the lines under `## OpenCode`. `setup-pstack` is not shipped.
+- `~/.config/decal/models.md` is optional, differs per machine, and is not loaded for you: read it at the start when it exists, and use the lines under `## OpenCode`.
 - `scripts/worktree-audit.sh` reads Cursor's transcript folder, so its newest-chat column is empty.
