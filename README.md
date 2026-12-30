@@ -1,6 +1,6 @@
 # decal
 
-The maintainer's development workflow, distributed as one plugin to Claude Code, Codex, Cursor, and OpenCode. It is based on Cursor's [pstack](https://github.com/cursor/plugins/tree/main/pstack): `poteto-mode` is customized, the pstack skills it uses ship as they are, and the rest (`ui-verify`, `seiji-diagrams`, `rex-agents`, `tune-poteto-mode`, and others) is written here.
+The maintainer's development workflow, distributed as one plugin to Claude Code, Codex, Cursor, and OpenCode. It is based on Cursor's [pstack](https://github.com/cursor/plugins/tree/main/pstack): `poteto-mode` is customized, the pstack skills it uses ship as they are, and the rest (`ui-verify`, `seiji-diagrams`, `decision-page`, `rex-agents`, `tune-poteto-mode`, and others) is written here.
 
 - `vendor/pstack/`: the untouched upstream copy. It is not distributed, and never edited.
 - `src/pstack.json`: which upstream skills ship.

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在庫を確保するタイミング</title>
+<style>
+/* Same palette as seiji-diagrams. Purple means "changed this time", blue means "recommended". */
+:root {
+  color-scheme: light;
+  --ink: #1f2328; --sub: #57606a; --line: #d0d7de; --gray: #8c959f; --gray-bg: #f6f8fa;
+  --blue: #0969da; --blue-bg: #eef6ff; --green: #1a7f37; --amber: #8a6100;
+  --changed: #8250df; --changed-bg: #fbf7ff;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.7 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 40px 24px 64px; }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.35; margin: 0 0 20px; }
+h2 { font-size: 21px; margin: 52px 0 4px; }
+h3 { font-size: 17px; margin: 0 0 8px; }
+p { margin: 0 0 12px; } ul { margin: 0; padding-left: 20px; }
+small, .sub { color: var(--sub); font-size: 14px; }
+code { font: 14px ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+s { color: var(--gray); } .new { color: var(--changed); font-weight: 700; }
+
+.answer { border: 2px solid var(--blue); background: var(--blue-bg); border-radius: 14px; padding: 20px 24px; }
+.answer strong { font-size: 20px; }
+.answer dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 12px 0 0; }
+dt { color: var(--sub); } dd { margin: 0; }
+
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
+.flow { border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.box { border: 1.5px solid var(--gray); border-radius: 10px; padding: 10px 14px; background: #fff; }
+.box.changed { border-color: var(--changed); background: var(--changed-bg); }
+.down { padding: 4px 14px; color: var(--sub); font-size: 14px; } .down::before { content: "↓ "; font-size: 18px; }
+
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+.option { border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.option.pick { border: 2px solid var(--blue); }
+.tag { padding: 2px 8px; border-radius: 6px; background: var(--blue); color: #fff; font-size: 13px; white-space: nowrap; }
+.option dt { font-size: 14px; margin-top: 10px; }
+
+.rows > li { margin-bottom: 10px; }
+.yes, .no { font-weight: 700; } .yes { color: var(--green); } .no { color: var(--amber); }
+details { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 16px; } summary { cursor: pointer; }
+@media (max-width: 700px) { .sides { grid-template-columns: 1fr; } .answer dl { grid-template-columns: 1fr; } .answer dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>在庫の確保を、注文の直後に自動で行うか</h1>
+
+<section class="answer">
+  <p><strong>おすすめは 1 の「注文の直後に自動で確保」</strong></p>
+  <p>担当者の確認を待つ間に売り切れる注文がなくなるため。</p>
+  <dl>
+    <dt>今決める理由</dt><dd>来週のセールで注文が増える</dd>
+    <dt>何もしないと</dt><dd>売り切れによる取り消しが続く</dd>
+  </dl>
+</section>
+
+<h2>今と、変えたあと</h2>
+<p class="sub">紫が今回変わるところ</p>
+<div class="sides">
+  <div class="flow"><h3>今</h3>
+    <div class="box">注文が入る</div><div class="down">担当者が開くまで待つ</div>
+    <div class="box">担当者が在庫を見て確保する</div><div class="down">在庫が残っていれば</div>
+    <div class="box">発送する</div></div>
+  <div class="flow"><h3>変えたあと</h3>
+    <div class="box">注文が入る</div><div class="down">すぐ</div>
+    <div class="box changed"><span class="new">自動で確保する</span></div><div class="down">確保できたら</div>
+    <div class="box">発送する</div></div>
+</div>
+
+<h2>選択肢</h2>
+<div class="options">
+  <div class="option pick"><h3>1. 注文の直後に自動で確保 <span class="tag">おすすめ</span></h3>
+    <dl><dt>売り切れによる取り消し</dt><dd>なくなる</dd><dt>弱いところ</dt><dd>いたずら注文でも在庫が減る</dd><dt>戻しやすさ</dt><dd>設定 1 つで戻せる</dd></dl></div>
+  <div class="option"><h3>2. 今のまま</h3>
+    <dl><dt>売り切れによる取り消し</dt><dd>続く</dd><dt>弱いところ</dt><dd>セール中は担当者の手が足りない</dd><dt>戻しやすさ</dt><dd>変更なし</dd></dl></div>
+</div>
+
+<h2>変わるもの</h2>
+<ul class="rows">
+  <li><b>見てほしい: 確保する条件</b> 高額の注文も自動にする <small><code>reserve.ts</code> 40 行</small></li>
+  <li><b>機械的: 型の作り直し</b> 中身は変わらない <small>生成されたファイル 320 行</small></li>
+</ul>
+
+<h2>影響</h2>
+<ul class="rows">
+  <li><b>担当者:</b> 確保の作業がなくなる。画面の「確保」ボタンが消える</li>
+  <li><b>戻し方:</b> 設定を切ると、次の注文から今の流れに戻る</li>
+</ul>
+
+<h2>確かめたことと、まだのこと</h2>
+<ul class="rows">
+  <li><span class="yes">確認済み</span> 同時に 2 件の注文が来ても、二重に確保しない <small>テストを実行</small></li>
+  <li><span class="no">未確認</span> セール中の量に耐えるか <small>前回の 2 倍の注文を流せば分かる。遅ければ 2 に変わる</small></li>
+</ul>
+
+<details><summary>詳しい根拠</summary><p>判断には要らないが、疑ったときに確かめられるもの。</p></details>
+</main>
+</body>
+</html>
