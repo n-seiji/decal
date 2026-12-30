@@ -48,5 +48,5 @@ Corrections that keep coming back on generated UI. Adapted from a list by [@gwev
 
 ## Process
 
-- For a large redesign, offer about three structurally different options in a design tool and let the user pick before coding (the **ui-directions** skill). Look at real products for reference first.
+- When the look or the motion is the point (a redesign, an icon, a color scheme, an animation), show about five structurally different options on a page the user can open, moving if the change moves, and implement only the one they pick. Look at real products for reference first. For a screen family, use the **ui-directions** skill.
 - When you remove UI, remove the code and data plumbing that only it used.

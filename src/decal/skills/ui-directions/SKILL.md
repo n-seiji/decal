@@ -17,7 +17,7 @@ Prerequisites: the `design` skill (bundled with Claude Code; provides `seed-canv
    - Pull exact classes/px from the existing screen closest to the request (header, sidebar, table)
    - Treat any legacy or reference screenshot the user provides as a "structural reference" only — don't copy its colors or corner radii
 
-2. **Name 2–3 directions with explicit axes**
+2. **Name about five directions with explicit axes**
    - Example: follow the existing panel style / filter bar + table / high-density + conditional side panel
    - Add the intent and trade-offs for each direction. Pick one leading candidate, but argue honestly for the others too (don't make them look weak just to pad out the set)
    - Add one "applied to another screen type" artboard for the leading candidate (e.g. if a list screen is the main subject, add one settings-form artboard). This shows the direction is a general pattern, not a one-off screen
