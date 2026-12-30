@@ -1,0 +1,23 @@
+{
+  "name": "decal",
+  "version": "9.0.0",
+  "description": "A development workflow (poteto-mode, customized from Cursor's pstack) with UI rules and verification, diagrams, agents working together in Rex, and Go version notes.",
+  "author": {
+    "name": "n-seiji"
+  },
+  "homepage": "https://github.com/n-seiji/decal",
+  "repository": "https://github.com/n-seiji/decal",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "skills",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "decal",
+    "shortDescription": "The maintainer's development workflow, UI rules and verification, diagrams, and Go notes.",
+    "developerName": "n-seiji",
+    "category": "Coding"
+  }
+}

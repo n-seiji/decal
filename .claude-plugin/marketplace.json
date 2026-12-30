@@ -8,19 +8,12 @@
   },
   "plugins": [
     {
-      "name": "pstack",
-      "source": "./plugins/claude/pstack",
-      "description": "Cursor's pstack workflows, customized: poteto-mode, principles, review panels.",
-      "author": { "name": "Lauren Tan" },
-      "homepage": "https://github.com/cursor/plugins/tree/main/pstack",
-      "license": "MIT",
-      "category": "workflow"
-    },
-    {
       "name": "decal",
       "source": "./plugins/claude/decal",
-      "description": "Skills and agents: UI rules and verification, diagrams, agents working together in Rex, and Go version notes.",
-      "author": { "name": "n-seiji" },
+      "description": "A development workflow (poteto-mode, customized from Cursor's pstack) with UI rules and verification, diagrams, agents working together in Rex, and Go version notes.",
+      "author": {
+        "name": "n-seiji"
+      },
       "homepage": "https://github.com/n-seiji/decal",
       "license": "MIT",
       "category": "workflow"

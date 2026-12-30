@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-// Generates per-tool trees from src/. Humans edit src/ only.
+// Generates per-tool trees from src/ and the pstack skills that src/pstack.json picks from vendor/pstack.
+// A file under src/decal/ replaces the upstream file at the same path. Humans edit src/ only.
 //   node scripts/generate.mjs           write plugins/ and skills/
 //   node scripts/generate.mjs --check   fail if the committed output is stale
 import { chmodSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, posix, relative } from "node:path";
+import { dirname, join, matchesGlob, posix, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
-const PSTACK = join(SRC, "pstack");
+const PSTACK = join(ROOT, "vendor/pstack"); // untouched upstream copy, written by update-pstack.mjs
 const DECAL = join(SRC, "decal");
 const MANAGED = ["plugins", "skills"]; // output roots owned by this script
-const UPSTREAM = "https://github.com/cursor/plugins";
-const UPSTREAM_SHA = "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb";
+const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const LINK = /\]\(([^)\s]+)\)/g;
 
 function walk(dir) {
@@ -24,23 +24,21 @@ function walk(dir) {
   });
 }
 const entry = (path) => ({ bytes: readFileSync(path), exec: (statSync(path).mode & 0o111) !== 0 });
-const text = (s) => ({ bytes: Buffer.from(s), exec: false });
 const skillNames = (dir) => readdirSync(join(dir, "skills")).filter((n) => existsSync(join(dir, "skills", n, "SKILL.md"))).sort();
 
-const pstackSkills = skillNames(PSTACK);
-const decalSkills = skillNames(DECAL);
-for (const n of decalSkills) if (pstackSkills.includes(n)) throw new Error(`skill name collision: ${n}`);
+const PICK = readJson(join(SRC, "pstack.json"));
+const upstreamSkills = skillNames(PSTACK);
+for (const p of PICK.skills) if (!upstreamSkills.some((n) => matchesGlob(n, p))) throw new Error(`src/pstack.json: no upstream skill matches ${p}`);
+const pstackSkills = upstreamSkills.filter((n) => PICK.skills.some((p) => matchesGlob(n, p)));
+const allSkills = [...new Set([...pstackSkills, ...skillNames(DECAL)])];
 
-// A tool's vocab: regex rules, the pstack skills it does not ship (with the reason), and a short note appended to poteto-mode.
+// A tool's vocab: regex rules, and a short note appended to poteto-mode.
 function loadVocab(tool) {
   const v = readJson(join(SRC, "vocab", `${tool}.json`));
-  const exclude = new Set(Object.keys(v.excludeSkills ?? {}));
-  const names = pstackSkills.filter((n) => !exclude.has(n)).sort((a, b) => b.length - a.length).join("|");
-  const notesPath = join(SRC, "vocab", `${tool}.notes.md`);
+  const names = [...allSkills].sort((a, b) => b.length - a.length).join("|");
   return {
-    exclude,
-    notes: existsSync(notesPath) ? readFileSync(notesPath, "utf8") : "",
-    rules: v.rules.map((r) => ({ re: new RegExp(r.pattern.replaceAll("{{skills}}", names), r.flags), replace: r.replace })),
+    notes: readFileSync(join(SRC, "vocab", `${tool}.notes.md`), "utf8"),
+    rules: v.rules.map((r) => ({ re: new RegExp(r.pattern.replaceAll("{{skills}}", names), r.flags), replace: r.replace.replaceAll("{{commit}}", PICK.commit) })),
   };
 }
 const applyVocab = (vocab, s) => vocab.rules.reduce((acc, r) => acc.replace(r.re, r.replace), s);
@@ -56,32 +54,30 @@ function rewriteLinks(s, upstreamRel, emitted) {
     const abs = join(PSTACK, path);
     if (!existsSync(abs)) return link;
     const kind = statSync(abs).isDirectory() ? "tree" : "blob";
-    return `](${UPSTREAM}/${kind}/${UPSTREAM_SHA}/pstack/${path}${href.slice(href.search(/[#?]|$/))})`;
+    return `](${PICK.upstream}/${kind}/${PICK.commit}/pstack/${path}${href.slice(href.search(/[#?]|$/))})`;
   });
 }
 
-// Files of one source plugin dir (pstack/ or decal/) selected by `parts`, keyed by path relative to that dir.
-function collect(base, parts, exclude = new Set()) {
+// Files under `parts` (skills, agents), keyed by plugin-relative path: the picked pstack files, then decal's on top.
+function collect(parts) {
   const out = new Map();
-  for (const part of parts) {
-    const abs = join(base, part);
-    if (!existsSync(abs)) continue;
-    for (const f of statSync(abs).isFile() ? [abs] : walk(abs)) {
+  for (const base of [PSTACK, DECAL]) {
+    for (const f of parts.flatMap((part) => walk(join(base, part)))) {
       const rel = relative(base, f).split("\\").join("/");
-      if (!exclude.has(skillOf(rel))) out.set(rel, f);
+      const skill = skillOf(rel);
+      if (base === DECAL || !skill || pstackSkills.includes(skill)) out.set(rel, f);
     }
   }
   return out;
 }
 
-function transform(files, vocab, { rewrite, emitted }) {
+function transform(files, vocab) {
+  const emitted = new Set(files.keys());
   const out = new Map();
   for (const [rel, abs] of files) {
-    if (vocab?.exclude.has(skillOf(rel))) continue;
     const e = entry(abs);
-    if (vocab && rel.endsWith(".md")) {
-      let s = applyVocab(vocab, e.bytes.toString("utf8"));
-      if (rewrite) s = rewriteLinks(s, rel, emitted);
+    if (rel.endsWith(".md")) {
+      let s = rewriteLinks(applyVocab(vocab, e.bytes.toString("utf8")), rel, emitted);
       if (rel === "skills/poteto-mode/SKILL.md") s = `${s.trimEnd()}\n${vocab.notes}`;
       e.bytes = Buffer.from(s);
     }
@@ -90,77 +86,20 @@ function transform(files, vocab, { rewrite, emitted }) {
   return out;
 }
 
-const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
-const json = (o) => text(`${JSON.stringify(o, null, 2)}\n`);
-
-// pstack identity (name, version, author, ...) comes from src/pstack's Cursor manifest.
-const PSTACK_MANIFEST = join(PSTACK, ".cursor-plugin/plugin.json");
-const IDENTITY = ["name", "version", "description", "author", "homepage", "repository", "license", "keywords"];
-
-function manifest(tool, name) {
-  if (tool === "cursor" && name === "pstack") return entry(PSTACK_MANIFEST);
-  const own = join(SRC, "manifests", tool, `${name}.json`);
-  const extra = existsSync(own) ? readJson(own) : {};
-  if (name === "decal") return json(extra);
-  const v = readJson(PSTACK_MANIFEST);
-  const m = { ...Object.fromEntries(IDENTITY.map((k) => [k, v[k]])), ...extra };
-  if (m.interface) m.interface = { ...m.interface, developerName: v.author.name };
-  return json(m);
-}
-
 function render() {
   const out = new Map();
-  const put = (prefix, files) => { for (const [rel, e] of files) out.set(prefix ? `${prefix}/${rel}` : rel, e); };
-  const lic = { pstack: entry(join(PSTACK, "LICENSE")), decal: entry(join(ROOT, "LICENSE")) };
+  const put = (prefix, files) => { for (const [rel, e] of files) out.set(prefix + rel, e); };
 
-  const plugins = {
-    pstack: { extra: { claude: ["README.md", "docs/guide"], cursor: ["README.md", "docs", "assets", "automations", "rules"] } },
-    decal: { extra: { claude: [], cursor: [] } },
-  };
-  const srcOf = (name) => (name === "pstack" ? PSTACK : DECAL);
-
-  for (const [name, def] of Object.entries(plugins)) {
-    const base = srcOf(name);
-
-    // Cursor: source text unchanged.
-    {
-      const files = collect(base, ["skills", "agents", ...def.extra.cursor]);
-      const t = transform(files, null, {});
-      t.set("LICENSE", lic[name]);
-      t.set(".cursor-plugin/plugin.json", manifest("cursor", name));
-      put(`plugins/cursor/${name}`, t);
-    }
-    // Claude Code: vocab applied; agents shipped; links resolved against the emitted tree.
-    {
-      const vocab = loadVocab("claude");
-      const files = collect(base, ["skills", "agents", ...def.extra.claude], vocab.exclude);
-      const emitted = new Set([...files.keys(), "LICENSE", ".claude-plugin/plugin.json"]);
-      const t = transform(files, vocab, { rewrite: name === "pstack", emitted });
-      t.set("LICENSE", lic[name]);
-      t.set(".claude-plugin/plugin.json", manifest("claude", name));
-      put(`plugins/claude/${name}`, t);
-    }
-    // Codex: skills only (agents are not generated yet).
-    {
-      const vocab = loadVocab("codex");
-      const files = collect(base, ["skills"], vocab.exclude);
-      const emitted = new Set([...files.keys(), "LICENSE", ".codex-plugin/plugin.json"]);
-      const t = transform(files, vocab, { rewrite: name === "pstack", emitted });
-      t.set("LICENSE", lic[name]);
-      t.set(".codex-plugin/plugin.json", manifest("codex", name));
-      put(`plugins/codex/${name}`, t);
-    }
+  // Codex does not read a plugin's agents. Cursor has no tree of its own: it loads the plugins Claude Code installed.
+  for (const [tool, parts] of [["claude", ["skills", "agents"]], ["codex", ["skills"]]]) {
+    const t = transform(collect(parts), loadVocab(tool));
+    t.set("LICENSE", entry(join(ROOT, "LICENSE")));
+    t.set("LICENSE-pstack", entry(join(PSTACK, "LICENSE")));
+    t.set(`.${tool}-plugin/plugin.json`, entry(join(SRC, "manifests", `${tool}.json`)));
+    put(`plugins/${tool}/decal/`, t);
   }
-
-  // OpenCode via `npx skills`: one flat skills/<name>/ for both sources.
-  {
-    const vocab = loadVocab("opencode");
-    const pFiles = collect(PSTACK, ["skills"], vocab.exclude);
-    const eFiles = collect(DECAL, ["skills"]);
-    const emitted = new Set([...pFiles.keys(), ...eFiles.keys()]);
-    put("", transform(pFiles, vocab, { rewrite: true, emitted }));
-    put("", transform(eFiles, vocab, { rewrite: false, emitted }));
-  }
+  // OpenCode has no plugins, so it reads one flat skills/<name>/.
+  put("", transform(collect(["skills"]), loadVocab("opencode")));
 
   return new Map([...out].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
