@@ -4,6 +4,7 @@ The maintainer's development workflow, distributed as one plugin to Claude Code,
 
 - `vendor/pstack/`: the untouched upstream copy. It is not distributed, and never edited.
 - `src/pstack.json`: which upstream skills ship.
+- `src/decal/rules/`: the short rules every conversation loads. A hook adds them at the start of a session.
 - `src/decal/`: this repository's own skills. A file here replaces the upstream file at the same path, which is how `poteto-mode` is customized.
 - `plugins/` and `skills/`: generated. Run `node scripts/generate.mjs` and commit the result. CI fails when they are stale.
 
@@ -29,7 +30,9 @@ codex plugin add decal@n-seiji
 
 Cursor loads the plugins that Claude Code has installed, so it needs no step of its own.
 
-OpenCode reads the generated `skills/`. Add a clone's path to `skills` in `opencode.json`, or run `npx skills add n-seiji/decal -a opencode`.
+OpenCode reads the generated `skills/` and `src/decal/rules/`. Add their paths in a clone to `skills` and `instructions` in `opencode.json`.
+
+Then ask the agent in Claude Code or Codex to run `setup-decal`. It checks every tool on the machine, creates the models file, and tells you the steps only you can do, such as trusting the hook in Codex with `/hooks`.
 
 ## Models
 
@@ -49,6 +52,8 @@ review: inherit-parent
 The roles are `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `review`, `swarm workers`, `arena runners`, `arena cross-judge pool`, and `interrogate reviewers`. The last three take a list.
 
 ## Migrating
+
+From 9.0: the shared rules now come from this plugin. Remove your own copies from `~/.claude/rules/`, `~/.codex/AGENTS.md`, and `~/.cursor/hooks.json`, or they load twice.
 
 From 8.x: the `pstack` plugin is gone and its skills are now `decal:*`. Update `decal`, then run `claude plugin uninstall pstack@n-seiji` and `codex plugin remove pstack@n-seiji`; Codex keeps loading the old copy until you do. In Cursor, uninstall both plugins if you added this repository as a marketplace, and move the model choices from `~/.cursor/rules/pstack-models.mdc` to `## Cursor` in `~/.config/decal/models.md`.
 

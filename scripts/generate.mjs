@@ -41,6 +41,9 @@ function loadVocab(tool) {
     rules: v.rules.map((r) => ({ re: new RegExp(r.pattern.replaceAll("{{skills}}", names), r.flags), replace: r.replace.replaceAll("{{commit}}", PICK.commit) })),
   };
 }
+// The rules every conversation needs, as the JSON a hook prints to add them to the context.
+const rulesText = walk(join(DECAL, "rules")).map((f) => readFileSync(f, "utf8").trim()).join("\n\n");
+const rulesHook = (hookEventName) => ({ bytes: Buffer.from(`${JSON.stringify({ hookSpecificOutput: { hookEventName, additionalContext: rulesText } })}\n`), exec: false });
 const applyVocab = (vocab, s) => vocab.rules.reduce((acc, r) => acc.replace(r.re, r.replace), s);
 const skillOf = (rel) => rel.match(/^skills\/([^/]+)\//)?.[1];
 
@@ -96,6 +99,10 @@ function render() {
     t.set("LICENSE", entry(join(ROOT, "LICENSE")));
     t.set("LICENSE-pstack", entry(join(PSTACK, "LICENSE")));
     t.set(`.${tool}-plugin/plugin.json`, entry(join(SRC, "manifests", `${tool}.json`)));
+    t.set("hooks/hooks.json", entry(join(SRC, "hooks", `${tool}.json`)));
+    t.set("hooks/session-start.json", rulesHook("SessionStart"));
+    t.set("hooks/subagent-start.json", rulesHook("SubagentStart"));
+    if (tool === "claude") t.set("hooks/plan-commit-guard.sh", entry(join(SRC, "hooks/plan-commit-guard.sh")));
     put(`plugins/${tool}/decal/`, t);
   }
   // OpenCode has no plugins, so it reads one flat skills/<name>/.

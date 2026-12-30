@@ -35,7 +35,8 @@ Show a numbered list, strongest first, at most ten. For each: what the user kept
 | How work proceeds: asking, delegating, reviewing, Git, PRs | `src/decal/skills/poteto-mode/` |
 | Screens | `src/decal/skills/ui-verify/` |
 | Diagrams, Rex, Go, skill writing | that skill in `src/decal/skills/` |
-| Tone, judgment, and coding taste, needed in every conversation | the dotfiles repository, `home/dot-claude/rules/common/` |
+| Tone, judgment, and coding taste, needed in every conversation | `src/decal/rules/`, which every conversation loads, so keep it short |
+| One language | `typescript-notes` or `golang-notes` |
 | One project only | that project's own repository |
 
 To change an upstream pstack skill, first try a line in `poteto-mode`, which wins over the skills it routes to. Only if that cannot work, copy the one file from `vendor/pstack/` to the same path under `src/decal/` and edit it there. Never edit `vendor/`.
