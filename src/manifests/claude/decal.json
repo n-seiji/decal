@@ -1,0 +1,12 @@
+{
+  "name": "decal",
+  "version": "7.0.0",
+  "description": "Skills and agents: the maintainer's development workflow, UI direction and verification, and Go version notes.",
+  "author": {
+    "name": "n-seiji"
+  },
+  "homepage": "https://github.com/n-seiji/decal",
+  "repository": "https://github.com/n-seiji/decal",
+  "license": "MIT",
+  "keywords": ["agents", "skills", "workflow"]
+}
