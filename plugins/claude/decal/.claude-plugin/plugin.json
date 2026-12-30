@@ -1,6 +1,6 @@
 {
   "name": "decal",
-  "version": "9.1.0",
+  "version": "9.2.0",
   "description": "A development workflow (poteto-mode, customized from Cursor's pstack) with UI rules and verification, diagrams, agents working together in Rex, and Go version notes.",
   "author": {
     "name": "n-seiji"

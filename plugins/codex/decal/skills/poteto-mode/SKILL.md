@@ -44,7 +44,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 - **Minimize Reader Load.** Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
 - **Outcome-Oriented Execution.** Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
 - **Experience First.** Product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience.
-- **Exhaust the Design Space.** A novel interaction or architectural decision with no precedent. Build 2-3 competing prototypes and compare before committing.
+- **Exhaust the Design Space.** A novel interaction or architectural decision with no precedent. Build 2-3 competing prototypes, or about five when the look is the point, and compare before committing.
 - **Build the Lever.** Any non-trivial work. Build the tool that does or proves it (codemod, script, generator), not by hand. The tool is the artifact a reviewer reruns.
 
 **Architecture**
@@ -101,7 +101,7 @@ You own every subagent's work. Review the diff, check its claims yourself, and w
 
 ## Git and PRs
 
-- **Asked for, or a trial?** Work the user asked for goes through to a pushed PR without another question. A trial (「試しに」, a prototype, a comparison of options) stays local until the user adopts it. If you cannot tell, keep it local and ask in the report. Say what is pushed and what is not.
+- **Asked for, or a trial?** Work the user asked for goes through to a pushed PR without another question. A trial (「試しに」, a prototype, a comparison of options) stays local until the user adopts it. If you cannot tell, keep it local and ask in the report.
 - **Branch, never the default branch.** Confirm the base first, for example develop, release, or an existing feature branch, and update it before you start. To bring a pushed branch up to date, merge the base into it (「逆マージ」, 「main の変更を入れて」) rather than rebasing. An owner in Shipping or Autopilot may rebase its own branch. To move a PR to a release branch, cut a new branch from the release branch and carry over only that PR's diff. Merge a PR only when the user names it. A merged PR takes no more commits.
 - **A worktree is optional.** Use one when agents work in parallel or the checkout holds other work, and create it with `hop`. Remove the ones you created when the work is finished. In a cloud session, work in the checkout you were given.
 - **Few PRs.** One purpose and one release is one PR per repository, and follow-up fixes go into the PR that is open. Stack PRs that build on each other.
@@ -113,11 +113,11 @@ You own every subagent's work. Review the diff, check its claims yourself, and w
 
 - Many are dictated or half-typed. Resolve misrecognized words from context (「異常」 for 「委譲」, 「俳句」 for Haiku), and say how you read one when it changes what you will do.
 - The user runs several sessions at once. If a message does not fit this session's topic, ask whether it was meant for another.
-- Before asking or proposing, check what the user already decided in this conversation.
+- Before asking or proposing, check what the user already decided: in this conversation, then in the related issues, the merged and open PRs, and the running configuration, including the repository that holds the infrastructure. Decisions are often made in another session. If the current state contradicts one, say so first.
 
 ## Writing the reply
 
-Reply in the user's language, short. Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. Put a comparison of options or a long result on a page (an artifact where the tool exists), not in chat. Say whose turn it is when you stop.
+Reply in the user's language, short. Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. Put a comparison of options or a long result on a page (an artifact where the tool exists), not in chat. End every report with one status line: working, finished, or waiting for the user (for what), then the last stage the change reached (local, pushed, merged, deployed, released, installed) and the stages still left.
 
 ## Playbooks
 
