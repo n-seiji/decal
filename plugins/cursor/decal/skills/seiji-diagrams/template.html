@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>図のテンプレート</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1f2328; --sub: #57606a; --line: #d0d7de; --gray: #8c959f; --gray-bg: #f6f8fa;
+  --green: #2da44e; --green-bg: #f0fbf3;
+  --amber: #bf8700; --amber-bg: #fff8e1;
+  --red: #cf222e; --red-bg: #fff5f5;
+  --blue: #0969da; --blue-bg: #eef6ff;
+  --orange: #bc4c00;
+  --changed: #8250df; --changed-bg: #fbf7ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 14px/1.6 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; }
+main { max-width: 1200px; margin: 0 auto; padding: 36px 40px; }
+h1 { font-size: 26px; margin: 0 0 20px; }
+h2 { font-size: 20px; margin: 0 0 4px; }
+ul { margin: 0; padding-left: 18px; }
+section { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 26px; }
+.lead, .why { color: var(--sub); }
+.lead { margin: 0 0 16px; }
+code { font: 13px ui-monospace, Menlo, monospace; }
+
+/* Summary of what changed */
+.summary { border: 2px solid var(--changed); background: var(--changed-bg); }
+.summary h2 { font-size: 17px; color: var(--changed); }
+s { color: var(--gray); }
+.new { color: var(--changed); font-weight: 700; }
+
+/* Lane: the box color says who does the step */
+.lane { display: flex; }
+.step { flex: 1; border: 2px solid var(--gray); background: var(--gray-bg); border-radius: 10px; padding: 14px; }
+.step h3 { display: flex; align-items: center; gap: 6px; font-size: 16px; margin: 0 0 6px; }
+.step h3 small { margin-left: auto; padding: 2px 8px; border-radius: 6px; background: var(--gray); color: #fff; font-size: 12px; white-space: nowrap; }
+.num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; text-align: center; font-size: 14px; line-height: 24px; }
+.auto { border-color: var(--green); background: var(--green-bg); } .auto small { background: #1a7f37 !important; }
+.review { border-color: var(--amber); background: var(--amber-bg); } .review small { background: #8a6100 !important; }
+.hand { border-color: var(--red); background: var(--red-bg); } .hand small { background: var(--red) !important; }
+.added { border-color: var(--blue); background: var(--blue-bg); } .added small { background: var(--blue) !important; }
+.undecided { border-style: dashed; }
+.to { flex: none; width: 34px; align-self: center; text-align: center; font-size: 24px; color: var(--gray); }
+
+/* Branching flow: the arrow color says which way it went */
+.scroll { overflow-x: auto; }
+svg { display: block; width: 100%; min-width: 760px; height: auto; }
+svg text { fill: var(--ink); font-size: 14px; }
+svg .t { font-weight: 700; }
+svg .s { fill: var(--sub); font-size: 12px; }
+svg rect { fill: #fff; stroke: var(--gray); stroke-width: 1.5; }
+svg path { fill: none; stroke-width: 2; }
+
+/* Data and status must not look alike */
+.pair { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+pre { margin: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--gray-bg); font: 13px/1.6 ui-monospace, Menlo, monospace; }
+.status { padding: 4px 14px; border: 1.5px solid var(--gray); border-radius: 999px; font-weight: 700; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; color: var(--sub); font-size: 13px; }
+.legend i { display: inline-block; width: 14px; height: 14px; margin-right: 5px; border: 2px solid; border-radius: 3px; vertical-align: -2px; }
+.legend b { display: inline-block; width: 22px; margin-right: 5px; border-top: 3px solid; vertical-align: 4px; }
+@media (max-width: 760px) { main { padding: 24px 16px; } .lane { flex-direction: column; } .to { transform: rotate(90deg); } }
+</style>
+</head>
+<body>
+<main>
+<h1>注文から発送までの流れ</h1>
+
+<section class="summary">
+  <h2>今回の変更</h2>
+  <ul>
+    <li><b>在庫は注文の直後に自動で確保する。</b><br><span class="why">理由: 担当者の確認を待つ間に売り切れることがあったため</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>全体の流れ</h2>
+  <p class="lead">箱の色は、だれがその作業をするかを表す</p>
+  <div class="lane">
+    <div class="step"><h3><span class="num">1</span>注文<small>お客さま</small></h3><ul><li>注文画面で「確定」を押す</li></ul></div>
+    <div class="to">→</div>
+    <div class="step auto"><h3><span class="num">2</span>在庫の確保<small>自動</small></h3><ul><li><s>担当者が確認してから確保</s> <span class="new">注文の直後に確保</span></li><li>足りなければ注文を止める</li></ul></div>
+    <div class="to">→</div>
+    <div class="step review"><h3><span class="num">3</span>内容の確認<small>確認者</small></h3><ul><li>高額の注文だけ、住所と金額を見る</li></ul></div>
+    <div class="to">→</div>
+    <div class="step hand"><h3><span class="num">4</span>発送<small>手作業</small></h3><ul><li>送り状を印刷して渡す</li></ul></div>
+  </div>
+  <div class="legend">
+    <span><i style="color:var(--green);background:var(--green-bg)"></i>自動</span>
+    <span><i style="color:var(--amber);background:var(--amber-bg)"></i>確認者の操作</span>
+    <span><i style="color:var(--red);background:var(--red-bg)"></i>手作業</span>
+    <span><s>取り消し線</s> 前の内容</span>
+    <span><span class="new">紫</span> 今回の変更</span>
+  </div>
+</section>
+
+<section>
+  <h2>2. 在庫を確保する倉庫の決め方</h2>
+  <p class="lead">上から順に探し、見つかった時点で決まる。矢印の色は、探した結果を表す</p>
+  <div class="scroll">
+  <svg viewBox="0 0 900 250" role="img" aria-label="近くの倉庫、ほかの倉庫の順に在庫を探し、見つかれば確保する。どちらにも無ければ担当者が確認する">
+    <defs>
+      <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--green);stroke:none"/></marker>
+      <marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--blue);stroke:none"/></marker>
+      <marker id="stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10z" style="fill:var(--orange);stroke:none"/></marker>
+    </defs>
+    <rect x="20" y="20" width="270" height="76" rx="8"/>
+    <text class="t" x="38" y="50">届け先に近い倉庫</text><text class="s" x="38" y="74">例: 東京あてなら千葉の倉庫</text>
+    <rect x="20" y="150" width="270" height="76" rx="8"/>
+    <text class="t" x="38" y="180">ほかの倉庫</text><text class="s" x="38" y="204">例: 大阪の倉庫。届くまで 1 日延びる</text>
+    <rect x="610" y="20" width="270" height="76" rx="8"/>
+    <text class="t" x="628" y="50">在庫を確保する</text><text class="s" x="628" y="74">そのまま 3 に進む</text>
+    <rect x="610" y="150" width="270" height="76" rx="8"/>
+    <text class="t" x="628" y="180">担当者が確認する</text><text class="s" x="628" y="204">入荷を待つか、注文を取り消すか</text>
+    <path d="M290 58H608" style="stroke:var(--green)" marker-end="url(#ok)"/><text class="s" x="310" y="48">あった</text>
+    <path d="M155 96V148" style="stroke:var(--blue)" marker-end="url(#next)"/><text class="s" x="167" y="127">無い</text>
+    <path d="M290 172H450V78H608" style="stroke:var(--green)" marker-end="url(#ok)"/><text class="s" x="310" y="162">あった</text>
+    <path d="M290 204H608" style="stroke:var(--orange)" marker-end="url(#stop)"/><text class="s" x="310" y="222">無い</text>
+  </svg>
+  </div>
+  <div class="legend">
+    <span><b style="color:var(--green)"></b>決まった</span>
+    <span><b style="color:var(--blue)"></b>次を探す</span>
+    <span><b style="color:var(--orange)"></b>人の確認が要る</span>
+  </div>
+</section>
+
+<section>
+  <h2>データと状態の描き分け</h2>
+  <p class="lead">API が返すデータは波かっこ付きの等幅、状態は角丸の札にする</p>
+  <div class="pair">
+<pre>{
+  "stock": "reserved",
+  "warehouse": "chiba"
+}</pre>
+    <span class="to">→</span>
+    <span class="status">在庫確保済み</span>
+  </div>
+</section>
+</main>
+</body>
+</html>
