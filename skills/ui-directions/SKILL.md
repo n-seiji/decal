@@ -22,7 +22,7 @@ Prerequisites: the `design` skill (bundled with Claude Code; provides `seed-canv
    - Add the intent and trade-offs for each direction. Pick one leading candidate, but argue honestly for the others too (don't make them look weak just to pad out the set)
    - Add one "applied to another screen type" artboard for the leading candidate (e.g. if a list screen is the main subject, add one settings-form artboard). This shows the direction is a general pattern, not a one-off screen
 
-3. **Delegate artboard creation to the `design-mockup-author` subagent**
+3. **Delegate artboard creation to the `design-mockup-author` subagent** (where that agent does not exist, an ordinary subagent with the same brief)
    - Hand over: the token table (hex/px), component anatomy, sample data (real column names, realistic row data), each direction's spec, the sidebar/header content to replicate identically across all artboards, the frame size (e.g. desktop 1440×900), and a reference to the format conventions (the "Authoring the seed .dc.html" and "Quick syntax card" sections of the `design` skill's SKILL.md)
    - Require as output: `Main.dc.html` for the leading candidate, `DirectionA.dc.html` / `DirectionB.dc.html` / … for the other directions, and a `canvas.json` with intent/trade-off annotations above each direction
 

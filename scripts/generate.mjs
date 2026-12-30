@@ -93,16 +93,16 @@ function transform(files, vocab, { rewrite, emitted }) {
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const json = (o) => text(`${JSON.stringify(o, null, 2)}\n`);
 
-// pstack identity (name, version, author, ...) comes from the vendored Cursor manifest so a vendor bump flows through.
-const VENDORED = join(PSTACK, ".cursor-plugin/plugin.json");
+// pstack identity (name, version, author, ...) comes from src/pstack's Cursor manifest.
+const PSTACK_MANIFEST = join(PSTACK, ".cursor-plugin/plugin.json");
 const IDENTITY = ["name", "version", "description", "author", "homepage", "repository", "license", "keywords"];
 
 function manifest(tool, name) {
-  if (tool === "cursor" && name === "pstack") return entry(VENDORED);
+  if (tool === "cursor" && name === "pstack") return entry(PSTACK_MANIFEST);
   const own = join(SRC, "manifests", tool, `${name}.json`);
   const extra = existsSync(own) ? readJson(own) : {};
   if (name === "decal") return json(extra);
-  const v = readJson(VENDORED);
+  const v = readJson(PSTACK_MANIFEST);
   const m = { ...Object.fromEntries(IDENTITY.map((k) => [k, v[k]])), ...extra };
   if (m.interface) m.interface = { ...m.interface, developerName: v.author.name };
   return json(m);
@@ -114,7 +114,7 @@ function render() {
   const lic = { pstack: entry(join(PSTACK, "LICENSE")), decal: entry(join(ROOT, "LICENSE")) };
 
   const plugins = {
-    pstack: { extra: { claude: ["README.md", "docs/guide"], cursor: ["README.md", "docs", "assets", "automations"] } },
+    pstack: { extra: { claude: ["README.md", "docs/guide"], cursor: ["README.md", "docs", "assets", "automations", "rules"] } },
     decal: { extra: { claude: [], cursor: [] } },
   };
   const srcOf = (name) => (name === "pstack" ? PSTACK : DECAL);

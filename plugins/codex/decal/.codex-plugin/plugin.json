@@ -1,7 +1,7 @@
 {
   "name": "decal",
-  "version": "7.0.0",
-  "description": "Skills and agents: the maintainer's development workflow, UI direction and verification, and Go version notes.",
+  "version": "8.0.0",
+  "description": "Skills and agents: UI rules and verification, diagrams, agents working together in Rex, and Go version notes.",
   "author": {
     "name": "n-seiji"
   },

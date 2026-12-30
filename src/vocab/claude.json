@@ -167,7 +167,7 @@
       "id": "models-rule",
       "pattern": "(?:~/\\.cursor/rules/)?pstack-models\\.mdc",
       "flags": "g",
-      "replace": "~/.claude/rules/pstack-models.md"
+      "replace": "~/.config/decal/models.md"
     },
     {
       "id": "always-apply",

@@ -5,9 +5,20 @@ description: Use when drawing or updating a diagram for seiji (「図解して�
 
 # Diagrams for seiji
 
-Start from [template.html](template.html): it holds the palette, the lane, the branching flow, and the data box. Copy the parts you need and replace the content. Do not pick new colors.
+For a page or an image, start from [template.html](template.html): it holds the palette, the lane, the branching flow, and the data box. Copy the parts you need and replace the content. Do not pick new colors.
 
 The style comes from two diagrams seiji accepted. The versions before them were rejected as "too many colors, I can't read anything" and then, once stripped to gray and one-line labels, "too plain now". Aim between the two: plenty of white, color only where it means something, and enough text in each box to follow the flow without asking.
+
+## In a PR or an issue
+
+Use a Mermaid block. GitHub draws it, it needs no upload, and it works from a cloud session. Put the same meanings on it with `classDef` and the template's colors, and set the text color too, so it reads on GitHub's dark theme:
+
+```
+classDef auto fill:#f0fbf3,stroke:#2da44e,color:#1f2328
+classDef changed fill:#fbf7ff,stroke:#8250df,color:#1f2328
+```
+
+A small change gets a small diagram, such as before and after in four boxes. When Mermaid cannot carry it, such as JSON beside a screen, render the template and attach the image; do not commit it.
 
 ## Page order
 
@@ -46,6 +57,6 @@ A color answers one question per figure. Pick which one, and color only that:
 - You opened the rendered page and looked at it at the width it will be read: no overlapping text, clipped labels, or arrows ending in empty space.
 - Someone who has not seen the conversation can say what happens, in what order, and what changed.
 - The figure matches the current code, not the plan it was drawn from.
-- For a PR, the image is in the description and is replaced whenever the flow changes. Upload it as an attachment; do not commit it.
+- For a PR or an issue, the diagram is in the description and is replaced whenever the flow changes.
 
 When seiji corrects a diagram, fix the point that was raised and keep the rest. If the correction would apply to the next diagram too, update this skill.
