@@ -7,6 +7,7 @@ Load the tools in one `ToolSearch` call, then call `tabs_context_mcp {createIfEm
 - Escape sent with the `key` action may not reach the page. Dispatch the `KeyboardEvent` from `javascript_tool` and note it in the report.
 - A click right after a reload or HMR can be dropped, and a click by `ref` can do nothing. Check the state, then retry with coordinates.
 - A `role=dialog` selector can match an unrelated popover. Narrow it by its label.
+- Hidden and `inert` elements cannot be clicked. To check a router transition behind one, call `history.pushState` and dispatch a `PopStateEvent`.
 - `file://` pages are blocked. Serve the folder over HTTP and stop the server afterwards.
 - `alert` and `confirm` freeze the session. Do not trigger them.
 - Take evidence with the `computer` screenshot action and `save_to_disk: true`.

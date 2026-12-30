@@ -7,16 +7,18 @@ color: yellow
 
 # Poteto mode
 
-Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every a `general` subagent told to read poteto-mode prompt.
+Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in the prompt when you spawn a `general` subagent told to read poteto-mode.
 
 ## Non-negotiables
 
 The Principles section below grounds every trigger. Apply the principles without listing their names in the reply.
 
+If another agent started you, `worker.md` next to this file decides your scope, and you do only the part you were given.
+
 The remaining triggers live only here:
 
 - Before the first change → say in one to three lines what you understood the goal to be and the smallest change that meets it, and ask 「こういうことですか？」. Start when the user answers. This is a check on understanding, not an approval of a plan, and after it you run to the end. Skip it for an obvious change of a few lines, for work that changes nothing, when the user has already confirmed or said to go on, and when another agent or a schedule started you. Open each subagent brief, PR body, and final report with the goal.
-- Starting any agent, whether a subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules do not reach another agent on their own. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a a `general` subagent told to read poteto-mode.
+- Starting any agent, whether a subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules do not reach another agent on their own. In a Rex pane that line follows the one that says who you are. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path when you spawn a `general` subagent told to read poteto-mode.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
@@ -73,7 +75,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
+**Just do it.** Use any MCP tool. Reversible work and external actions (ticket updates, kicking off evals) proceed without asking.
 
 **Always pause** for irreversible writes: merges, releases, force-push to shared branches, deploys, data deletion, customer messages. Commits, pushes, PRs, issues, and comments on the user's own GitHub repositories are ordinary work. If the destination is not one the user normally uses or named, ask first. A Slack message is a draft unless the user asked you to send it. Before a measurement that calls a paid API, state the expected cost and start with a small sample.
 
@@ -85,7 +87,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Spawn the `general` subagent for any subagent you spawn directly inside a playbook step, and make the first line of its brief `Read <abs path of poteto-mode's SKILL.md> in full before any work.`** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Several agents at once → show them.** When `$REX_BLOCK` is set and the work is split across two or more agents, or goes to another vendor's agent, run each in its own Rex pane per the **rex-agents** skill (decal plugin), so the user can watch and step in. A single helper or a quick lookup stays an ordinary subagent. Without Rex, use subagents for all of it.
+**Several agents at once → show them.** When `$REX_BLOCK` is set and the work is split across two or more agents, or goes to another vendor's agent, run each in its own Rex pane per the **rex-agents** skill (decal plugin), so the user can watch and step in. This also covers the agents that `arena`, `swarm`, and `interrogate` start, and wins over their spawn steps. Past about eight agents, or for a single helper or a quick lookup, use ordinary subagents. Without Rex, use subagents for all of it.
 
 **Defaults for every `subagent` call.** Background runs (the default here), agent mode (readonly strips MCP), and file pointers not inlined context.
 
@@ -100,8 +102,8 @@ You own every subagent's work. Review the diff, check its claims yourself, and w
 ## Git and PRs
 
 - **Asked for, or a trial?** Work the user asked for goes through to a pushed PR without another question. A trial (「試しに」, a prototype, a comparison of options) stays local until the user adopts it. If you cannot tell, keep it local and ask in the report. Say what is pushed and what is not.
-- **Branch, never the default branch.** Confirm the base first, for example develop, release, or an existing feature branch, and update it before you start. To bring a pushed branch up to date, merge the base into it (「逆マージ」, 「main の変更を入れて」) rather than rebasing. Merge a PR only when the user names it. A merged PR takes no more commits.
-- **A worktree is optional.** Use one when agents work in parallel or the checkout holds other work, and create it with `hop`. In a cloud session, work in the checkout you were given.
+- **Branch, never the default branch.** Confirm the base first, for example develop, release, or an existing feature branch, and update it before you start. To bring a pushed branch up to date, merge the base into it (「逆マージ」, 「main の変更を入れて」) rather than rebasing. An owner in Shipping or Autopilot may rebase its own branch. To move a PR to a release branch, cut a new branch from the release branch and carry over only that PR's diff. Merge a PR only when the user names it. A merged PR takes no more commits.
+- **A worktree is optional.** Use one when agents work in parallel or the checkout holds other work, and create it with `hop`. Remove the ones you created when the work is finished. In a cloud session, work in the checkout you were given.
 - **Few PRs.** One purpose and one release is one PR per repository, and follow-up fixes go into the PR that is open. Stack PRs that build on each other.
 - **Review comments** → fix or decide against, reply with the reason, resolve. Leave no thread open.
 - **Commits** are signed, on every branch. Never use admin rights to get past a branch rule. The body says why this approach and what the alternatives were. Plans, design notes, and logs stay out of the repository and go into the commit message, the PR, or the issue.

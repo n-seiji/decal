@@ -13,7 +13,7 @@ Work split across agents runs in panes seiji can watch, instead of hidden subage
 - If there is none, split beside `$REX_BLOCK` with `codex` or `claude`, in the directory of the task, with `--focus=false`. Keep the block ID.
 - A new Codex pane may ask whether to trust the folder. That choice is saved, so leave it to seiji. For read-only work you can instead open the pane in a folder that is already trusted and give the target path in the brief. Implementation has to start in the target worktree, or Codex cannot write there.
 - One pane per agent, in the current tab, labeled with its task. Keep your own pane the largest, and open a new tab when the panes get too narrow to read (about four).
-- `~/.config/decal/models.md` says which agent and model this machine uses for which work. Start each pane with that model. An agent seiji names wins.
+- Models: `~/.config/decal/models.md` has a heading per tool (`## Claude Code`, `## Codex`) with a `role: model` line for each kind of work. Read the heading of the agent you are starting. With no file, no line, or `inherit-parent`, start it without a model flag. An agent or a model seiji names wins. Otherwise use your own tool for implementation and the other vendor for a review or a second opinion.
 - Never type into a pane that shows a shell prompt, an approval dialog, or a half-written message from seiji.
 
 ## Send work
@@ -22,7 +22,7 @@ Work split across agents runs in panes seiji can watch, instead of hidden subage
 - A brief needs: who is asking, the goal, the files or PRs, what is already decided, what must not be done, the check to run, and the answer file. The other agent has not seen this conversation.
 - Say whether it may edit. A review or a second opinion is read-only. For implementation, give it its own worktree; two agents never edit the same one.
 - Leave a second between `rex send` and `rex send-key enter`, then capture the pane to confirm the message was submitted, not left in the input box.
-- Start the first line with who you are ("左の Claude です"), since the message arrives looking like seiji typed it.
+- Start the first line with who you are ("左の Claude です"), since the message arrives looking like seiji typed it. For an agent you started for work, the next line tells it to read `worker.md` of **poteto-mode**, by absolute path.
 
 ## Wait
 
