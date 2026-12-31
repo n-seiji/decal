@@ -13,7 +13,7 @@ Find which of `claude`, `codex`, `cursor-agent`, and `opencode` exist, and check
 |---|---|
 | Claude Code | `decal@n-seiji` is installed and enabled, and `pstack@n-seiji` is not installed |
 | Codex | the same |
-| Cursor | Claude Code is done. Cursor loads Claude Code's plugins and their hooks, so a copy of its own would load everything twice |
+| Cursor | Claude Code is done. Cursor loads Claude Code's plugins, so a copy of its own would load everything twice |
 | OpenCode | `opencode.json` has `~/.claude/plugins/marketplaces/n-seiji/skills` in `skills`, and `~/.config/opencode/commands/poteto-mode.md` links to `~/.claude/plugins/marketplaces/n-seiji/src/opencode/commands/poteto-mode.md`, because OpenCode does not offer skills as slash commands |
 
 - If a config file is a symlink into a dotfiles repository, say so, and change it there through that repository's own process.

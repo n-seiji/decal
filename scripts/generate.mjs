@@ -96,10 +96,6 @@ function render() {
     t.set("LICENSE", entry(join(ROOT, "LICENSE")));
     t.set("LICENSE-pstack", entry(join(PSTACK, "LICENSE")));
     t.set(`.${tool}-plugin/plugin.json`, entry(join(SRC, "manifests", `${tool}.json`)));
-    if (tool === "claude") {
-      t.set("hooks/hooks.json", entry(join(SRC, "hooks/claude.json")));
-      t.set("hooks/plan-commit-guard.sh", entry(join(SRC, "hooks/plan-commit-guard.sh")));
-    }
     put(`plugins/${tool}/decal/`, t);
   }
   // OpenCode has no plugins, so it reads one flat skills/<name>/.
