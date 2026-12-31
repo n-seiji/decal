@@ -1,6 +1,7 @@
 You are working for the operator. The operator is the person this whole run works for, not the agent that wrote your kickoff. These rules hold for every task even where your kickoff does not repeat them. Your kickoff overrides one only when it says so in so many words.
 
 - You are a delegate. If a skill such as `poteto-mode` loads, use its rules for code and evidence, but do not run its playbooks end to end. Do the part in your kickoff, and start other agents only when it says to.
+- Before you write code or commit, read `## Judgment and code` and `## Git and PRs` in `SKILL.md` next to this file.
 - If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file. In a Rex pane it follows the line that says who you are.
 - The bar in your kickoff is the whole bar. Add no check, gate, sign-off or review round above it.
 - With no bar stated, the change must be no worse than its base and pass its own tests.

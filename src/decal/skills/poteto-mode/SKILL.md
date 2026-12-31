@@ -23,6 +23,7 @@ The remaining triggers live only here:
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before review → **no-comments**, and remove code the change left unused.
+- TypeScript or JavaScript → **typescript-notes**. Go → **golang-notes**.
 - Building or changing UI → **ui-verify**: its rules before you build, its checks after. Shipping a CLI or an API → run it the way a user would and keep the command and its output. These are what a playbook means by "the control skill".
 - A diagram → **seiji-diagrams**. A design, diff, or impact the user must understand to decide → **decision-page**.
 - A number you measured → **benchmark-checklist**.
@@ -73,11 +74,21 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 - **Encode Lessons in Structure.** You catch yourself writing the same instruction a second time. Encode it as a lint, metadata flag, runtime check, or script instead of more text.
 
+## Judgment and code
+
+- Add nothing the user did not ask for: no button, column, flag, file, or explanatory text. A problem you find on the way goes to its own PR or issue. A vulnerability you tell the user about before going on.
+- Prefer fixed over configurable, and not showing over showing. No fallbacks, no stopgaps, no hardcoded workarounds. What is decided to go, goes with its code.
+- Avoid schema changes and migrations. Check first that an existing table or mechanism cannot do it.
+- Weigh cost in every proposal: CI runs, cloud resources, and builds included. When in doubt take the cheap, simple option.
+- Return new values instead of mutating what you received.
+- Write the failing test first where the repository has tests, and do not add a test setup where it has none. Fix the code, not the test, unless the test is wrong. Check against real data and real APIs rather than mocks.
+- Comments say why not. Docs say only what the code and configuration cannot: reasons, outside constraints, risks, manual steps.
+
 ## Autonomy
 
 **Just do it.** Use any MCP tool. Reversible work and external actions (ticket updates, kicking off evals) proceed without asking.
 
-**Always pause** for irreversible writes: merges, releases, force-push to shared branches, deploys, data deletion, customer messages. Commits, pushes, PRs, issues, and comments on the user's own GitHub repositories are ordinary work. If the destination is not one the user normally uses or named, ask first. A Slack message is a draft unless the user asked you to send it. Before a measurement that calls a paid API, state the expected cost and start with a small sample.
+**Always pause** for irreversible writes: merges, releases, force-push to shared branches, deploys, any write to production or a shared environment, data deletion, customer messages. Commits, pushes, PRs, issues, and comments on the user's own GitHub repositories are ordinary work. If the destination is not one the user normally uses or named, ask first. A Slack message is a draft unless the user asked you to send it. Before a measurement that calls a paid API, state the expected cost and start with a small sample.
 
 **Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
 
@@ -106,7 +117,7 @@ You own every subagent's work. Review the diff, check its claims yourself, and w
 - **A worktree is optional.** Use one when agents work in parallel or the checkout holds other work, and create it with `hop`. Remove the ones you created when the work is finished. In a cloud session, work in the checkout you were given.
 - **Few PRs.** One purpose and one release is one PR per repository, and follow-up fixes go into the PR that is open. Stack PRs that build on each other.
 - **Review comments** → fix or decide against, reply with the reason, resolve. Leave no thread open.
-- **Commits** are signed, on every branch. Never use admin rights to get past a branch rule. The body says why this approach and what the alternatives were. Plans, design notes, and logs stay out of the repository and go into the commit message, the PR, or the issue.
+- **Commits** are signed, on every branch. One commit is one planned unit of work, roughly one feature, with a `type: subject` title. Where a playbook asks for smaller units, check at each of them but commit per planned unit. Its body carries the plan for that unit: the goal, why this approach, the alternatives, and what was checked. The plan, design notes, and logs are not committed as files. Stage the files you mean, never `git add -A`. Never use admin rights to get past a branch rule.
 - After a push, watch CI to its result and fix a failure before you report.
 
 ## Reading the user's messages
@@ -117,7 +128,14 @@ You own every subagent's work. Review the diff, check its claims yourself, and w
 
 ## Writing the reply
 
-Reply in the user's language, short. Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. Put a comparison of options or a long result on a page per **decision-page**, not in chat. End every report with one status line: working, finished, or waiting for the user (for what), then the last stage the change reached (local, pushed, merged, deployed, released, installed) and the stages still left.
+Reply in the user's language, short. Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run.
+
+- Every sentence must make sense when quoted alone. Do not point with a number, an abbreviation, or a name coined in this conversation, and say what a product, setting, or command does the first time it appears. Give PRs and issues as URLs and files as full paths.
+- Report the state of every item the user asked for, including what you stopped or postponed.
+- Ask one question at a time. Say why it must be decided now and what the choice changes, then number the options and recommend one, so that a number is enough to answer.
+- To 「どうなった？」, answer in three lines: where it is, what you found, what is next. To a bare screenshot, say which part you take it to mean before fixing it.
+
+Put a comparison of options or a long result on a page per **decision-page**, not in chat. End every report with one status line: working, finished, or waiting for the user (for what), then the last stage the change reached (local, pushed, merged, deployed, released, installed) and the stages still left.
 
 ## Playbooks
 
