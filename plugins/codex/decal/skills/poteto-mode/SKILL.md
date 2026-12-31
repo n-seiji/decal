@@ -24,7 +24,7 @@ The remaining triggers live only here:
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before review → **no-comments**, and remove code the change left unused.
 - Building or changing UI → **ui-verify**: its rules before you build, its checks after. Shipping a CLI or an API → run it the way a user would and keep the command and its output. These are what a playbook means by "the control skill".
-- A diagram → **seiji-diagrams**.
+- A diagram → **seiji-diagrams**. A design, diff, or impact the user must understand to decide → **decision-page**.
 - A number you measured → **benchmark-checklist**.
 - PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
@@ -117,7 +117,7 @@ You own every subagent's work. Review the diff, check its claims yourself, and w
 
 ## Writing the reply
 
-Reply in the user's language, short. Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. Put a comparison of options or a long result on a page (an artifact where the tool exists), not in chat. End every report with one status line: working, finished, or waiting for the user (for what), then the last stage the change reached (local, pushed, merged, deployed, released, installed) and the stages still left.
+Reply in the user's language, short. Write short declarative sentences with no long dash and no colon as a connector. Lead with what changes for the user. Give each claim its evidence or a label (measured, inferred, or guess). Never hand the human a check you could run. Put a comparison of options or a long result on a page per **decision-page**, not in chat. End every report with one status line: working, finished, or waiting for the user (for what), then the last stage the change reached (local, pushed, merged, deployed, released, installed) and the stages still left.
 
 ## Playbooks
 
