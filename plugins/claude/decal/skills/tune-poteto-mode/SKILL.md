@@ -32,10 +32,9 @@ Show a numbered list, strongest first, at most ten. For each: what the user kept
 
 | The correction is about | Goes to |
 |---|---|
-| How work proceeds: asking, delegating, reviewing, Git, PRs | `src/decal/skills/poteto-mode/` |
+| How work proceeds, tone, judgment, and coding taste | `src/decal/skills/poteto-mode/` |
 | Screens | `src/decal/skills/ui-verify/` |
 | Diagrams, Rex, Go, skill writing | that skill in `src/decal/skills/` |
-| Tone, judgment, and coding taste, needed in every conversation | `src/decal/rules/`, which every conversation loads, so keep it short |
 | One language | `typescript-notes` or `golang-notes` |
 | One project only | that project's own repository |
 

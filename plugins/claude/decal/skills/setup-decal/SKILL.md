@@ -1,6 +1,6 @@
 ---
 name: setup-decal
-description: Use after installing decal on a machine, when the user wants to set it up or check the setup (「decal をセットアップして」「models.md を作って」), or when poteto-mode or the shared rules do not load in one of the tools. Runs in Claude Code or Codex.
+description: Use after installing decal on a machine, when the user wants to set it up or check the setup (「decal をセットアップして」「models.md を作って」), or when poteto-mode does not load in one of the tools. Runs in Claude Code or Codex.
 ---
 
 # Set up decal
@@ -12,13 +12,12 @@ Find which of `claude`, `codex`, `cursor-agent`, and `opencode` exist, and check
 | Tool | Done when |
 |---|---|
 | Claude Code | `decal@n-seiji` is installed and enabled, and `pstack@n-seiji` is not installed |
-| Codex | the same, and the user has trusted decal's `SessionStart` and `SubagentStart` hooks |
+| Codex | the same |
 | Cursor | Claude Code is done. Cursor loads Claude Code's plugins and their hooks, so a copy of its own would load everything twice |
-| OpenCode | `opencode.json` has `~/.claude/plugins/marketplaces/n-seiji/skills` in `skills` and `~/.claude/plugins/marketplaces/n-seiji/src/decal/rules/*.md` in `instructions`, and `~/.config/opencode/commands/poteto-mode.md` links to `~/.claude/plugins/marketplaces/n-seiji/src/opencode/commands/poteto-mode.md`, because OpenCode does not offer skills as slash commands |
+| OpenCode | `opencode.json` has `~/.claude/plugins/marketplaces/n-seiji/skills` in `skills`, and `~/.config/opencode/commands/poteto-mode.md` links to `~/.claude/plugins/marketplaces/n-seiji/src/opencode/commands/poteto-mode.md`, because OpenCode does not offer skills as slash commands |
 
 - If a config file is a symlink into a dotfiles repository, say so, and change it there through that repository's own process.
-- Codex runs a plugin's hook only after the user trusts it, and only the user can: they open `codex`, enter `/hooks`, and approve decal's `SessionStart` and `SubagentStart`. Do not edit the trust records in `config.toml`. Until then the shared rules are missing and only the skills load.
-- `~/.codex/AGENTS.md` that starts with `<!-- scripts/codex.sh` is a leftover copy of the shared rules. Offer to delete it once the hooks are trusted. Any other content there belongs to the user.
+- Shared rules from decal 9.3 and earlier now live in `poteto-mode`. Offer to remove what is left of them: `~/.codex/AGENTS.md` if it starts with `<!-- scripts/codex.sh`, and `src/decal/rules/*.md` in `instructions` of `opencode.json`. Any other content there belongs to the user.
 
 ## Models
 
@@ -43,4 +42,4 @@ The other roles are `judgment and prose`, `arena runners`, `arena cross-judge po
 
 ## Prove it
 
-In each tool, start a new non-interactive session in an empty directory and ask, without tools, whether `poteto-mode` is among its skills and what its rules say to read before development work. A missing answer about the rules means the hook or `instructions` is not loading. Report each tool as working, not working with the output, or waiting for the user with the one step left.
+In each tool, start a new non-interactive session in an empty directory and ask, without tools, whether `poteto-mode` is among its skills. Report each tool as working, not working with the output, or waiting for the user with the one step left.
