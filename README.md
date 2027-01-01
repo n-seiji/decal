@@ -35,7 +35,7 @@ Then ask the agent in Claude Code or Codex to run `setup-decal`. It checks every
 
 ## Models
 
-Which model does which job differs between machines, so it lives outside this repository. Without the file, every role runs on the model of the chat. Every tool reads its own heading in `~/.config/decal/models.md`.
+Which model does which job differs between machines, so it lives outside this repository. Without the file, every role runs on the model of the chat. Every tool reads its own heading in `~/.config/decal/models.md`. An optional `## Rex` heading there changes when `rex-agents` brings in Claude or Codex on that machine.
 
 ```
 ## Claude Code

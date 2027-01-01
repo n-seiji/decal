@@ -98,7 +98,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Use `subagent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Several agents at once → show them.** When `$REX_BLOCK` is set and the work is split across two or more agents, or goes to another vendor's agent, run each in its own Rex pane per the **rex-agents** skill, so the user can watch and step in. This also covers the agents that `arena`, `swarm`, and `interrogate` start, and wins over their spawn steps. Past about eight agents, or for a quick lookup or a single helper from your own vendor, use ordinary subagents. Without Rex, use subagents for all of it.
+**In Rex, decide who does the work.** When `$REX_BLOCK` is set and the task is more than a few obvious lines, read the **rex-agents** skill before you start and again at the review: it says when to work alone, when to bring in Claude or Codex, and how. Work split across two or more agents, or handed to another vendor's agent, runs in Rex panes, so the user can watch and step in. This also covers the agents that `arena`, `swarm`, and `interrogate` start, and wins over their spawn steps. **rex-agents** also says when an ordinary subagent is enough. Without Rex, use subagents for all of it.
 
 **Defaults for every `Task` call.** `run_in_background: true`, agent mode (readonly strips MCP), and file pointers not inlined context.
 
