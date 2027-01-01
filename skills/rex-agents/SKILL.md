@@ -25,6 +25,14 @@ Decide this yourself and act on it. Do not ask seiji which agent to use; say in 
 
 Who implements does not change by itself: the agent seiji is talking to does, and the other one only advises. The exceptions are a split and a handover: there, say in the brief which part the other one implements. If you were started or asked by another agent, do your part and bring in nobody. If the other CLI is missing, signed out, or at its limit, or the repository's rules limit which AI tools may read it, use a fresh subagent of your own and say so. If only the other one has the tool, do the rest and report what is left.
 
+**This machine can change these defaults.** Read the `## Rex` heading of `~/.config/decal/models.md` when you decide. Its lines are `review`, `design`, `stuck`, `tool` (only the other one has it), `handover` (your usage limit is close), and `split`. Each line replaces the default for that case only, and a missing line or heading keeps it:
+
+- `other`: bring in the other vendor.
+- `claude` or `codex`: bring in that one. If you are that one, start another copy of yourself.
+- `alone`: open no pane for that case. A review still goes to a fresh subagent of your own, and a split runs in your own subagents.
+
+What seiji asks for in the conversation wins over the file. The file does not widen when a case applies: `review: other` still means the costly changes above, not every diff.
+
 ## Find or open the other agent
 
 - Know your own pane first. In Codex, `$REX_BLOCK` can name another pane, because a shared daemon runs your commands with the environment of the pane that started it. Capture that block and check that it shows this conversation. If it does not, find the one that does among the panes whose directory matches yours, and pass its session and block explicitly. If you cannot tell, open nothing and use a subagent.

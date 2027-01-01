@@ -40,6 +40,20 @@ review: inherit-parent
 
 The other roles are `judgment and prose`, `arena runners`, `arena cross-judge pool`, and `interrogate reviewers`. The last three take a list.
 
+On a machine with Rex, a `## Rex` heading can also change who **rex-agents** brings in. Add it only when the user wants this machine to differ from that skill's defaults, for example where Codex must not see the code:
+
+```
+## Rex
+review: alone
+design: alone
+stuck: alone
+tool: alone
+handover: alone
+split: alone
+```
+
+Each line takes `other`, `claude`, `codex`, or `alone`.
+
 ## Prove it
 
 In each tool, start a new non-interactive session in an empty directory and ask, without tools, whether `poteto-mode` is among its skills. Report each tool as working, not working with the output, or waiting for the user with the one step left.
