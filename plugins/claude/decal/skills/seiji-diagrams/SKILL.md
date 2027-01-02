@@ -18,6 +18,14 @@ classDef auto fill:#f0fbf3,stroke:#2da44e,color:#1f2328
 classDef changed fill:#fbf7ff,stroke:#8250df,color:#1f2328
 ```
 
+Start every flowchart with this line. GitHub cuts node text off at about 120px, roughly eight Japanese characters, instead of wrapping it:
+
+```
+%%{init: {"flowchart": {"wrappingWidth": 1000}}}%%
+```
+
+Nothing wraps by itself at that width, so break lines with `<br>` at about 20 Japanese characters; one long line shrinks the whole figure.
+
 A small change gets a small diagram, such as before and after in four boxes. When Mermaid cannot carry it, such as JSON beside a screen, render the template and attach the image; do not commit it.
 
 ## Page order
